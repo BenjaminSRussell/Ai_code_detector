@@ -1,0 +1,13 @@
+[package]
+name = "ai_code_detector_core"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the heuristic scoring core of ai_code_detector (model/aggregator.py)"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
