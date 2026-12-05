@@ -8,6 +8,7 @@ use crate::analysis::satd::{self, SatdMarker};
 use crate::config::Config;
 use crate::detector::{Detector, Options};
 use crate::git;
+use crate::profiler::{PerformanceProfiler, merge_profiling_results};
 use crate::report::findings::{Finding, ScanFindings};
 use crate::util::read_text;
 use serde_json::json;
@@ -19,6 +20,8 @@ pub struct AgentPrepScanner {
     duplication: RepoDuplicationAnalyzer,
     attribution: AttributionAnalyzer,
     top_n_hotspots: usize,
+    /// Opt-in dynamic profiling pass (executes code from the scanned repo).
+    pub enable_profiling: bool,
 }
 
 impl AgentPrepScanner {
@@ -56,6 +59,7 @@ impl AgentPrepScanner {
             duplication: dup,
             attribution: AttributionAnalyzer::new(&custom)?,
             top_n_hotspots: top_n,
+            enable_profiling: false,
         })
     }
 
@@ -94,6 +98,25 @@ impl AgentPrepScanner {
             .analyze_loaded(&repo, &files, Some(&pre), verbose)?;
         let dup = self.duplication.analyze_repo(&contents);
         let attr = self.attribution.analyze_repo(&repo);
+
+        if self.enable_profiling {
+            let profiler = PerformanceProfiler::default();
+            if !profiler.available() {
+                eprintln!(
+                    "warning: --profile needs a Python interpreter (python3/python, or AICD_PYTHON) but none was found; running the static pass only"
+                );
+            } else if let Some(entry) = profiler.detect_entry_point(&repo.path) {
+                let timings = profiler.profile(&repo.path, &entry);
+                if timings.is_empty() && verbose {
+                    println!(
+                        "Profiling produced no results (timeout, error, or no matching functions were found)."
+                    );
+                }
+                hotspots = merge_profiling_results(hotspots, &timings);
+            } else if verbose {
+                println!("No tests/ directory found — skipping dynamic profiling.");
+            }
+        }
 
         let mut findings = vec![];
         for m in &attr.matches {
@@ -163,7 +186,13 @@ impl AgentPrepScanner {
                     "info"
                 }
                 .into(),
-                description: format!("Risk score {:.2}: {}", h.risk_score, h.reasons.join("; ")),
+                description: {
+                    let mut d = format!("Risk score {:.2}: {}", h.risk_score, h.reasons.join("; "));
+                    if let Some(t) = h.measured_time_seconds {
+                        d.push_str(&format!(" (measured {t:.3}s cumulative)"));
+                    }
+                    d
+                },
                 line: Some(h.start_line),
                 function: Some(h.function_name.clone()),
                 evidence: json!({"risk_score": h.risk_score}),

@@ -54,10 +54,17 @@ impl Config {
     pub fn from_value(raw: Value) -> Result<Self, String> {
         let ing = raw.get("ingestion").ok_or("config: missing 'ingestion'")?;
         let key = |k: &str| ing.get(k).ok_or(format!("config: missing 'ingestion.{k}'"));
-        let backend = raw["analysis"]["ast_backend"]
-            .as_str()
-            .unwrap_or("auto")
-            .to_string();
+        // `AICD_AST_BACKEND` overrides the file (parity harness: force the regex path so goldens
+        // captured without tree-sitter grammars stay valid; see parity/README.md).
+        let backend = std::env::var("AICD_AST_BACKEND")
+            .ok()
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| {
+                raw["analysis"]["ast_backend"]
+                    .as_str()
+                    .unwrap_or("auto")
+                    .to_string()
+            });
         if !["python", "tree_sitter", "auto"].contains(&backend.as_str()) {
             return Err(format!(
                 "analysis.ast_backend must be one of ('python', 'tree_sitter', 'auto'), got '{backend}'"

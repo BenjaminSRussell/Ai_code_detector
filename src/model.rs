@@ -42,6 +42,73 @@ impl HashEmbedder {
     }
 }
 
+/// Either embedder backend (`get_embedder`).
+pub enum Embedder {
+    Hash(HashEmbedder),
+    /// `MLXCodeEmbedder`: in the original the model load/encode paths are commented out, so it ALWAYS
+    /// returns its deterministic 768-dim fallback embedding. No MLX runtime is needed to reproduce it.
+    Mlx,
+}
+
+impl Embedder {
+    pub fn dim(&self) -> usize {
+        match self {
+            Embedder::Hash(h) => h.dim,
+            Embedder::Mlx => 768,
+        }
+    }
+    pub fn embed(&self, code: &str) -> Vec<f64> {
+        match self {
+            Embedder::Hash(h) => h.embed(code),
+            Embedder::Mlx => mlx_fallback_embedding(code),
+        }
+    }
+}
+
+/// `MLXCodeEmbedder._fallback_embedding`.
+pub fn mlx_fallback_embedding(code: &str) -> Vec<f64> {
+    use crate::util::py_split_ws;
+    let mut e = vec![0.0f64; 768];
+    let n = clen(code);
+    let mut counts: std::collections::BTreeMap<char, usize> = Default::default();
+    for c in code.chars().take(1000) {
+        *counts.entry(c).or_insert(0) += 1;
+    }
+    for (i, (_, v)) in counts.iter().take(256).enumerate() {
+        e[i] = *v as f64 / n as f64;
+    }
+    let tokens: Vec<&str> = py_split_ws(code).into_iter().take(100).collect();
+    let mut buckets = [0usize; 256];
+    for tok in &tokens {
+        buckets[md5::compute(tok.as_bytes()).0[15] as usize] += 1;
+    }
+    let tl = tokens.len().max(1) as f64;
+    for i in 0..256 {
+        e[256 + i] = buckets[i] as f64 / tl;
+    }
+    let lines = code.split('\n').count();
+    let lf = lines.max(1) as f64;
+    let cf = n.max(1) as f64;
+    e[512] = lines as f64 / 1000.0;
+    e[513] = n as f64 / 10000.0;
+    e[514] = code.matches("def ").count() as f64 / lf;
+    e[515] = code.matches("class ").count() as f64 / lf;
+    e[516] = code.matches("import ").count() as f64 / lf;
+    e[517] = code.matches('#').count() as f64 / lf;
+    e[518] = code.matches('(').count() as f64 / cf;
+    e[519] = code.matches('{').count() as f64 / cf;
+    for (i, v) in e.iter_mut().enumerate().skip(520) {
+        *v = ((i - 520) as f64 / 10000.0).sin();
+    }
+    let norm = e.iter().map(|x| x * x).sum::<f64>().sqrt();
+    if norm > 0.0 {
+        for v in e.iter_mut() {
+            *v /= norm;
+        }
+    }
+    e
+}
+
 /// MT19937 + numpy's legacy Gaussian, so `np.random.seed(42); np.random.randn(n)` is reproduced exactly.
 pub struct LegacyRng {
     mt: [u32; 624],

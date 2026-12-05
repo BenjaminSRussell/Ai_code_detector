@@ -14,6 +14,7 @@ pub mod filter;
 pub mod gate;
 pub mod git;
 pub mod model;
+pub mod profiler;
 pub mod report;
 pub mod store;
 pub mod suppress;

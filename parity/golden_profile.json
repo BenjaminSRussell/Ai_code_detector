@@ -1,0 +1,35 @@
+{
+ "ai_probability": 0.1653333333333333,
+ "findings": [
+  {
+   "description": "Risk score 0.50: nested loops 2 levels deep (possible O(n^2) behavior) (measured <T>s cumulative)",
+   "evidence": {
+    "risk_score": 0.5
+   },
+   "file": "<REPO>/slow_module.py",
+   "function": "slow_function",
+   "line": 1,
+   "severity": "warning",
+   "type": "performance_hotspot"
+  },
+  {
+   "description": "Risk score 0.50: nested loops 2 levels deep (possible O(n^2) behavior)",
+   "evidence": {
+    "risk_score": 0.5
+   },
+   "file": "<REPO>/slow_module.py",
+   "function": "untouched",
+   "line": 9,
+   "severity": "warning",
+   "type": "performance_hotspot"
+  }
+ ],
+ "repo_path": "<REPO>",
+ "suppressed": {
+  "count": 0,
+  "paths": [],
+  "paths_truncated": false,
+  "rules": [],
+  "source": null
+ }
+}

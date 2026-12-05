@@ -43,6 +43,8 @@ jobs:
         run: |
           git config --global user.name ci
           git config --global user.email ci@example.com
+      - name: pytest (needed by the --profile tests, which profile a fixture repo's own pytest suite)
+        run: python -m pip install pytest
       - run: cargo test --locked --all-targets
 
   parity:
@@ -68,7 +70,7 @@ jobs:
           path: new
       - uses: actions/checkout@v4
         with:
-          ref: 07e71b0
+          ref: 07e71b01c0c6b3f985b7776cad0707c497a20f47
           path: old
       - uses: actions/setup-python@v5
         with:

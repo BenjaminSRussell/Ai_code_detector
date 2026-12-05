@@ -126,17 +126,96 @@ fn test_scan_completes_with_profiling_enabled_and_no_tests_dir() {
     assert_eq!(f.repo_path, resolved(&repo));
 }
 
-#[test]
-#[ignore = "NOT ported: dynamic profiling (cProfile via pytest) is not part of the Rust port, so there is no 'No tests/ directory found' message"]
-fn test_scan_prints_no_tests_dir_message_when_verbose() {}
+/// Run `scan` capturing the process-level stdout via the CLI binary (the scanner prints directly).
+fn agent_scan_cli(repo: &Path, out: &Path, profile: bool) -> String {
+    let mut cmd = assert_cmd::Command::cargo_bin("aicd").unwrap();
+    cmd.arg("agent-scan").arg(repo).arg("-o").arg(out);
+    if profile {
+        cmd.arg("--profile");
+    }
+    String::from_utf8_lossy(&cmd.assert().success().get_output().stdout).into_owned()
+}
 
 #[test]
-#[ignore = "NOT ported: PerformanceProfiler.profile monkeypatch gate; dynamic profiler does not exist in the Rust port"]
-fn test_profiling_gate_is_not_invoked_when_disabled() {}
+fn test_scan_prints_no_tests_dir_message_when_verbose() {
+    let tmp = tempfile::tempdir().unwrap();
+    let repo = tmp.path().join("no_tests_repo_verbose");
+    std::fs::create_dir(&repo).unwrap();
+    init_repo(&repo);
+    std::fs::write(
+        repo.join("app.py"),
+        "def add(a, b):
+    return a + b
+",
+    )
+    .unwrap();
+    commit_all(&repo, "Add app");
+    let out = agent_scan_cli(&repo, &tmp.path().join("out"), true);
+    assert!(out.contains("No tests/ directory found"), "{out}");
+    // Without --profile the message must not appear.
+    let out = agent_scan_cli(&repo, &tmp.path().join("out2"), false);
+    assert!(!out.contains("No tests/ directory found"));
+}
+
+/// A repo whose only test drops a marker file in the cwd when it runs, so we can observe whether
+/// the profiler actually executed the suite. None (with a message) when pytest is unavailable.
+fn marker_repo(tmp: &Path, name: &str) -> Option<std::path::PathBuf> {
+    let py = aicd::profiler::find_python()?;
+    let ok = Command::new(py)
+        .args(["-m", "pytest", "--version"])
+        .output()
+        .is_ok_and(|o| o.status.success());
+    if !ok {
+        eprintln!("SKIPPED: `python -m pytest` is not available");
+        return None;
+    }
+    let repo = tmp.join(name);
+    std::fs::create_dir(&repo).unwrap();
+    init_repo(&repo);
+    std::fs::write(
+        repo.join("app.py"),
+        "def add(a, b):
+    return a + b
+",
+    )
+    .unwrap();
+    let tests = repo.join("tests");
+    std::fs::create_dir(&tests).unwrap();
+    std::fs::write(
+        tests.join("test_app.py"),
+        "def test_add():
+    open('profiler_ran.marker', 'w').close()
+    assert True
+",
+    )
+    .unwrap();
+    commit_all(&repo, "Add app with tests");
+    Some(repo)
+}
 
 #[test]
-#[ignore = "NOT ported: PerformanceProfiler.profile monkeypatch gate; dynamic profiler does not exist in the Rust port"]
-fn test_profiling_gate_is_invoked_when_enabled_with_tests_dir() {}
+fn test_profiling_gate_is_not_invoked_when_disabled() {
+    let tmp = tempfile::tempdir().unwrap();
+    let Some(repo) = marker_repo(tmp.path(), "profiled_repo_disabled") else {
+        return;
+    };
+    let mut sc = AgentPrepScanner::new(None).unwrap();
+    sc.enable_profiling = false;
+    sc.scan(repo.to_str().unwrap(), false).unwrap();
+    assert!(!repo.join("profiler_ran.marker").exists());
+}
+
+#[test]
+fn test_profiling_gate_is_invoked_when_enabled_with_tests_dir() {
+    let tmp = tempfile::tempdir().unwrap();
+    let Some(repo) = marker_repo(tmp.path(), "profiled_repo_enabled") else {
+        return;
+    };
+    let mut sc = AgentPrepScanner::new(None).unwrap();
+    sc.enable_profiling = true;
+    sc.scan(repo.to_str().unwrap(), false).unwrap();
+    assert!(repo.join("profiler_ran.marker").exists());
+}
 
 #[test]
 #[ignore = "NOT ported: Python-specific (monkeypatches git_loader.load and builtins.open to count calls)"]

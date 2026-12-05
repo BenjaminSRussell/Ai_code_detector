@@ -35,8 +35,8 @@ ingestion:
 # Parsing backend for structural metrics (#7)
 #   python       builtin `ast`, Python only; other languages use regex-only features
 #   tree_sitter  tree-sitter for Python, JavaScript, TypeScript/TSX, Go and Rust
-#   auto         builtin `ast` for Python + tree-sitter for the rest when installed
-#                (pip install 'ai-code-detector[treesitter]'), regex fallback otherwise
+#   auto         Python parser for Python + tree-sitter for JS/TS/Go/Rust (grammars are
+#                built in), regex-only features for other languages
 analysis:
   ast_backend: auto
 

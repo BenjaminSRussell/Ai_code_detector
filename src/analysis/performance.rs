@@ -1,6 +1,5 @@
 //! Static performance-hotspot heuristics (port of `analysis/metrics_performance.py`).
-//! The opt-in dynamic profiler (`--profile`, which ran the scanned repo's pytest suite under
-//! cProfile) is not ported: it required a Python toolchain.
+//! The opt-in dynamic profiler lives in `crate::profiler`; it fills `measured_time_seconds`.
 
 use super::pyast::{self, FileAst, FunctionInfo, dedent};
 use tree_sitter::Node;
@@ -12,6 +11,7 @@ pub struct HotspotFunction {
     pub start_line: usize,
     pub risk_score: f64,
     pub reasons: Vec<String>,
+    pub measured_time_seconds: Option<f64>,
 }
 
 const NESTED_LOOP_THRESHOLD: usize = 2;
@@ -155,5 +155,6 @@ fn analyze_function(f: &FunctionInfo, file_path: &str) -> Option<HotspotFunction
         start_line: f.start_line,
         risk_score: risk.min(1.0),
         reasons,
+        measured_time_seconds: None,
     })
 }

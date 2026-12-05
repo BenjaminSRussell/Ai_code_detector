@@ -13,6 +13,10 @@ pub struct FunctionInfo {
     pub end_line: usize,
     /// `len(node.args.args)`: positional-or-keyword parameters only.
     pub params: usize,
+    /// Parameter source texts (tree-sitter backends only; empty for the builtin Python parser).
+    pub param_texts: Vec<String>,
+    /// Return type text (tree-sitter backends only).
+    pub returns_type: Option<String>,
     pub docstring: Option<String>,
     pub decorators: Vec<String>,
     pub is_async: bool,
@@ -23,6 +27,7 @@ pub struct FunctionInfo {
 
 #[derive(Debug, Clone)]
 pub struct ClassInfo {
+    pub name: String,
     pub methods: Vec<FunctionInfo>,
 }
 
@@ -42,6 +47,30 @@ impl FileAst {
             .iter()
             .chain(self.classes.iter().flat_map(|c| c.methods.iter()))
             .collect()
+    }
+}
+
+/// `ASTParserFactory.get_parser(language, backend).parse_file(..)`.
+///
+/// `Ok(None)` = no parser for this language/backend (regex-only features); `Err(())` = the builtin
+/// Python parser hit a `SyntaxError`. Grammars are compiled in, so `auto` is "builtin `ast` for
+/// Python, tree-sitter for JS/TS/Go/Rust" (the original's behaviour when the grammars are installed);
+/// `python` never builds a tree for non-Python; `tree_sitter` also parses Python with tree-sitter.
+#[allow(clippy::result_unit_err)]
+pub fn parse_for_backend(
+    language: &str,
+    backend: &str,
+    path: PathBuf,
+    code: &str,
+) -> Result<Option<FileAst>, ()> {
+    use super::tsast::{self, Lang};
+    let Some(lang) = Lang::from_name(language) else {
+        return Ok(None);
+    };
+    match (lang, backend) {
+        (Lang::Python, "python" | "auto") => parse_python(path, code).map(Some),
+        (_, "python") => Ok(None),
+        _ => Ok(tsast::parse_file(lang, &path, code)),
     }
 }
 
@@ -165,7 +194,12 @@ impl<'a> Cx<'a> {
                 }
             }
         }
-        ClassInfo { methods }
+        let name = node
+            .child_by_field_name("name")
+            .map(|n| text(n, self.code))
+            .unwrap_or("")
+            .to_string();
+        ClassInfo { name, methods }
     }
 
     fn function(&self, node: Node) -> FunctionInfo {
@@ -199,6 +233,8 @@ impl<'a> Cx<'a> {
             start_line,
             end_line,
             params: count_params(node, self.code),
+            param_texts: vec![],
+            returns_type: None,
             docstring: docstring(node, self.code),
             decorators: decorators
                 .iter()

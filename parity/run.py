@@ -175,7 +175,10 @@ def main():
     a = ap.parse_args()
     golden = Path(a.golden)
     scenarios = json.loads((HERE / "scenarios.json").read_text())
-    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", NO_COLOR="1")
+    # The goldens were captured by the original WITHOUT tree-sitter grammars (ast_backend=auto then equals
+# `python`). The Rust port compiles the grammars in, so force its regex path for these scenarios; the
+# original ignores the variable. The tree-sitter path is covered by tests/parity_treesitter.rs.
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", NO_COLOR="1", AICD_AST_BACKEND="python")
     failures = 0
     with tempfile.TemporaryDirectory() as td:
         td = Path(td).resolve()

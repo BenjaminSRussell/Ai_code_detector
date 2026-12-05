@@ -1,17 +1,17 @@
 //! Port of tests/test_tree_sitter.py (tree-sitter structural backends, #7).
 //!
-//! The Rust port deliberately has NO tree-sitter backends for JS/TS/Go/Rust (only Python, via
-//! tree-sitter-python): non-Python files always take the regex fallback, which is exactly what the
-//! Python tool does when the optional grammars are not installed. Tests of that fallback path are
-//! ported; tests that need the grammars are `#[ignore]` stubs. The Python `ASTParserFactory`
-//! has no Rust counterpart (`aicd::analysis::pyast` is the Python parser; non-Python => no AST).
+//! The grammars (Python, JavaScript, TypeScript/TSX, Go, Rust) are compiled in, so the Python tests'
+//! `@needs(lang)` skips never apply and `auto` means "builtin parser for Python, tree-sitter for the
+//! rest". The Python `ASTParserFactory` maps to `pyast::parse_for_backend(language, backend, ..)`;
+//! `monkeypatch(tsp.available -> False)` (grammar missing) has no Rust counterpart.
 
-use aicd::analysis::pyast::{ClassInfo, FileAst, FunctionInfo};
+use aicd::analysis::pyast::{self, ClassInfo, FileAst, FunctionInfo, parse_for_backend};
 use aicd::analysis::structural;
 use aicd::config::{Config, default_value};
 use aicd::detector::{Detector, Options};
 use aicd::eval::file_info;
 use serde_json::json;
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 fn fix(name: &str) -> PathBuf {
@@ -20,48 +20,91 @@ fn fix(name: &str) -> PathBuf {
         .join(name)
 }
 
-fn basic_detector() -> Detector {
-    Detector::new(&Options {
-        use_ml: false,
-        use_explanations: false,
-        ..Default::default()
-    })
+fn detector(backend: &str) -> Detector {
+    let mut cfg = default_value();
+    cfg["analysis"]["ast_backend"] = json!(backend);
+    Detector::with_config(
+        Config::from_value(cfg).unwrap(),
+        &Options {
+            use_ml: false,
+            use_explanations: false,
+            ..Default::default()
+        },
+    )
     .unwrap()
 }
 
+fn parse(name: &str, lang: &str, backend: &str) -> (String, FileAst) {
+    let code = std::fs::read_to_string(fix(name)).unwrap();
+    let ast = parse_for_backend(lang, backend, fix(name), &code)
+        .unwrap()
+        .expect("parser available");
+    (code, ast)
+}
+
+fn by_name(a: &FileAst) -> BTreeMap<&str, &FunctionInfo> {
+    a.all_functions()
+        .into_iter()
+        .map(|f| (f.name.as_str(), f))
+        .collect()
+}
+
+fn feats(a: Option<&FileAst>, code: &str) -> serde_json::Value {
+    serde_json::to_value(structural::analyze_file(code, a)).unwrap()
+}
+
+fn approx(got: f64, want: f64) {
+    assert!((got - want).abs() < 1e-9, "{got} != {want}");
+}
+
+const AST_DERIVED: [&str; 5] = [
+    "avg_cyclomatic_complexity",
+    "complexity_to_docstring_ratio",
+    "try_except_ratio",
+    "unused_import_ratio",
+    "unreachable_code_score",
+];
+
 // ---- always run --------------------------------------------------------------
 
-/// Python half: `ASTParserFactory.get_parser(...)` returning None for non-Python languages
-/// (regex fallback) is observable here as "no AST => the AST-derived structural metrics are 0".
-/// Invalid `ast_backend` values are covered by `test_detector_validates_backend`.
 #[test]
 fn test_backend_selection_and_fallbacks() {
-    let det = basic_detector();
-    for name in ["service.ts", "server.go", "lib.rs"] {
-        let path = fix(name);
-        let info = file_info(&path).unwrap();
-        assert_ne!(info.language, "python", "{name}");
-        let fs = det.analyze_file(&info);
-        let st = &fs.features.as_ref().unwrap()["structural"];
-        for k in [
-            "avg_cyclomatic_complexity",
-            "complexity_to_docstring_ratio",
-            "try_except_ratio",
-            "unused_import_ratio",
-            "unreachable_code_score",
-        ] {
-            assert_eq!(
-                st[k],
-                json!(0.0),
-                "{name}: {k} must come from an AST, which non-Python files never get"
-            );
-        }
-    }
+    let p = |lang: &str, backend: &str| {
+        parse_for_backend(lang, backend, PathBuf::from("x"), "x = 1\n").unwrap()
+    };
+    // default `python` backend: builtin parser for Python (same AST the old default produced)
+    let py = p("python", "python").expect("python parser");
+    assert_eq!(py.language, "python");
+    assert!(p("typescript", "python").is_none());
+    assert!(p("python", "auto").is_some());
+    assert!(p("typescript", "auto").is_some());
+    assert!(p("go", "tree_sitter").is_some());
+    assert!(p("python", "tree_sitter").is_some());
+    assert!(p("java", "auto").is_none());
+    assert!(p("java", "tree_sitter").is_none());
+    // invalid `ast_backend` values are refused where the config is validated
+    let mut cfg = default_value();
+    cfg["analysis"]["ast_backend"] = json!("clang");
+    assert!(Config::from_value(cfg).is_err());
 }
 
 #[test]
-#[ignore = "NOT ported: ASTParserFactory / per-language parser selection (python/auto/tree_sitter backends, monkeypatched tsp.available) does not exist; only the Python parser is built in"]
-fn test_backend_selection_factory_semantics() {}
+fn test_backend_selection_factory_semantics() {
+    // `auto` keeps the builtin Python parser (a syntax error is reported), `tree_sitter` parses
+    // Python with the grammar (an error tree is still a tree) -- as in the original factory.
+    let bad = "def f(:\n  pass\n";
+    assert!(parse_for_backend("python", "auto", PathBuf::from("x.py"), bad).is_err());
+    assert!(parse_for_backend("python", "python", PathBuf::from("x.py"), bad).is_err());
+    let ts = parse_for_backend("python", "tree_sitter", PathBuf::from("x.py"), bad).unwrap();
+    assert!(ts.is_some());
+    // non-Python: `python` -> regex fallback (None), `auto`/`tree_sitter` -> tree-sitter
+    for lang in ["javascript", "typescript", "go", "rust"] {
+        let f = |b| parse_for_backend(lang, b, PathBuf::from("x"), "").unwrap();
+        assert!(f("python").is_none(), "{lang}");
+        assert!(f("auto").is_some(), "{lang}");
+        assert!(f("tree_sitter").is_some(), "{lang}");
+    }
+}
 
 #[test]
 fn test_detector_validates_backend() {
@@ -70,7 +113,13 @@ fn test_detector_validates_backend() {
     cfg["analysis"]["ast_backend"] = json!("regex");
     let err = Config::from_value(cfg).expect_err("bad ast_backend must be refused");
     assert!(err.contains("ast_backend"), "{err}");
-    assert_eq!(basic_detector().config.ast_backend, "auto");
+    let det = Detector::new(&Options {
+        use_ml: false,
+        use_explanations: false,
+        ..Default::default()
+    })
+    .unwrap();
+    assert_eq!(det.config.ast_backend, "auto");
 }
 
 #[test]
@@ -80,6 +129,8 @@ fn test_structural_metrics_do_not_mutate_the_ast() {
         start_line: 1,
         end_line: 2,
         params: 0,
+        param_texts: vec![],
+        returns_type: None,
         docstring: None,
         decorators: vec![],
         is_async: false,
@@ -92,6 +143,7 @@ fn test_structural_metrics_do_not_mutate_the_ast() {
         language: "python".into(),
         functions: vec![func("a")],
         classes: vec![ClassInfo {
+            name: "K".into(),
             methods: vec![func("m1"), func("m2")],
         }],
         imports: vec![],
@@ -107,49 +159,200 @@ fn test_structural_metrics_do_not_mutate_the_ast() {
 // ---- tree-sitter -------------------------------------------------------------
 
 #[test]
-#[ignore = "NOT ported: TypeScript tree-sitter backend (classes/imports/complexity/unreachable/docstrings) is deliberately not implemented"]
-fn test_typescript_fixture() {}
+fn test_typescript_fixture() {
+    let (_, a) = parse("service.ts", "typescript", "auto");
+    assert_eq!(a.language, "typescript");
+    assert_eq!(
+        a.classes
+            .iter()
+            .map(|c| c.name.as_str())
+            .collect::<Vec<_>>(),
+        ["UserCache"]
+    );
+    // local (aliased) names
+    assert_eq!(
+        a.imports,
+        ["readFile", "path", "axios", "httpGet", "unusedThing"]
+    );
+    let f = by_name(&a);
+    let cc: BTreeMap<&str, i64> = f.iter().map(|(k, v)| (*k, v.complexity)).collect();
+    assert_eq!(
+        cc,
+        BTreeMap::from([
+            ("loadUser", 2),
+            ("pick", 3),
+            ("classify", 4),
+            ("get", 1),
+            ("refresh", 4)
+        ])
+    );
+    assert_eq!(f["pick"].unreachable, Some(true));
+    assert!(
+        f.iter()
+            .all(|(k, v)| *k == "pick" || v.unreachable != Some(true))
+    );
+    assert!(f["loadUser"].docstring.as_ref().unwrap().starts_with("/**"));
+    assert!(f["get"].docstring.as_ref().is_some_and(|d| !d.is_empty()));
+    assert!(f["refresh"].docstring.is_none());
+    assert!(f["loadUser"].is_async);
+    assert_eq!(
+        f["loadUser"].returns_type.as_deref(),
+        Some("Promise<string>")
+    );
+    assert_eq!(f["pick"].param_texts, ["xs: number[]"]);
+}
 
-/// Ported half: the regex baseline. Every AST-derived metric is 0 on the regex path.
 #[test]
 fn test_typescript_metrics_differ_from_regex_baseline_as_documented() {
-    let code = std::fs::read_to_string(fix("service.ts")).unwrap();
-    let regex = serde_json::to_value(structural::analyze_file(&code, None)).unwrap();
-    for k in [
-        "avg_cyclomatic_complexity",
-        "complexity_to_docstring_ratio",
-        "try_except_ratio",
-        "unused_import_ratio",
-        "unreachable_code_score",
-    ] {
+    let (code, a) = parse("service.ts", "typescript", "auto");
+    let regex = feats(None, &code);
+    let tree = feats(Some(&a), &code);
+    // The regex path can only see text patterns: every AST-derived metric is 0.
+    for k in AST_DERIVED {
         assert_eq!(regex[k], json!(0.0), "{k}");
     }
-    // The text-only metrics (identical on both Python paths) are present on the regex path.
+    approx(
+        tree["avg_cyclomatic_complexity"].as_f64().unwrap(),
+        14.0 / 5.0,
+    ); // 2+3+4+1+4 over 5
+    approx(tree["try_except_ratio"].as_f64().unwrap(), 1.0 / 5.0); // loadUser
+    approx(tree["unused_import_ratio"].as_f64().unwrap(), 1.0 / 5.0); // unusedThing
+    approx(tree["unreachable_code_score"].as_f64().unwrap(), 1.0 / 5.0); // pick
+    assert!(tree["complexity_to_docstring_ratio"].as_f64().unwrap() > 0.0);
+    // text-only metrics are identical on both paths
     for k in [
         "generic_exception_ratio",
         "print_error_pattern_score",
         "missing_cleanup_score",
     ] {
-        assert!(regex[k].as_f64().is_some(), "{k}");
+        assert_eq!(tree[k], regex[k], "{k}");
     }
 }
 
 #[test]
-#[ignore = "NOT ported: tree-side of the TypeScript metric comparison (14/5 avg complexity, try/unused-import/unreachable ratios from the tree-sitter AST)"]
-fn test_typescript_tree_sitter_metrics() {}
+fn test_typescript_tree_sitter_metrics() {
+    // covered by the test above (tree side) and tests/parity_treesitter.rs (vs the original, 1e-9)
+    let (code, a) = parse("service.ts", "typescript", "tree_sitter");
+    approx(
+        feats(Some(&a), &code)["avg_cyclomatic_complexity"]
+            .as_f64()
+            .unwrap(),
+        14.0 / 5.0,
+    );
+}
 
 #[test]
-#[ignore = "NOT ported: Go tree-sitter backend is deliberately not implemented"]
-fn test_go_fixture() {}
+fn test_go_fixture() {
+    let (code, a) = parse("server.go", "go", "auto");
+    assert_eq!(a.imports, ["errors", "fmt", "str", "os"]);
+    let f = by_name(&a);
+    let cc: BTreeMap<&str, i64> = f.iter().map(|(k, v)| (*k, v.complexity)).collect();
+    assert_eq!(
+        cc,
+        BTreeMap::from([("Greet", 4), ("Stop", 1), ("route", 3)])
+    );
+    assert_eq!(f["Stop"].unreachable, Some(true));
+    assert_ne!(f["Greet"].unreachable, Some(true));
+    assert_ne!(f["route"].unreachable, Some(true));
+    assert_eq!(
+        f["Greet"]
+            .docstring
+            .as_ref()
+            .unwrap()
+            .lines()
+            .collect::<Vec<_>>(),
+        [
+            "// Greet returns a greeting.",
+            "// It upper-cases the name."
+        ]
+    );
+    assert!(f["Stop"].docstring.is_none());
+    assert_eq!(f["Greet"].returns_type.as_deref(), Some("(string, error)"));
+    let m = feats(Some(&a), &code);
+    approx(m["unused_import_ratio"].as_f64().unwrap(), 1.0 / 4.0); // os
+    approx(m["unreachable_code_score"].as_f64().unwrap(), 1.0 / 3.0);
+}
 
 #[test]
-#[ignore = "NOT ported: Rust tree-sitter backend is deliberately not implemented"]
-fn test_rust_fixture() {}
+fn test_rust_fixture() {
+    let (code, a) = parse("lib.rs", "rust", "auto");
+    assert_eq!(a.imports, ["HashMap", "Set", "io"]);
+    assert_eq!(
+        a.classes
+            .iter()
+            .map(|c| c.name.as_str())
+            .collect::<Vec<_>>(),
+        ["Store"]
+    );
+    let f = by_name(&a);
+    assert_eq!(f["classify"].complexity, 5);
+    assert_eq!(
+        f["classify"].docstring.as_deref(),
+        Some("/// Classify a number.")
+    );
+    assert_eq!(f["get"].unreachable, Some(true));
+    assert_eq!(f["classify"].unreachable, Some(false));
+    let m = feats(Some(&a), &code);
+    // Set, io (word match: `io` is not in `Option`)
+    approx(m["unused_import_ratio"].as_f64().unwrap(), 2.0 / 3.0);
+}
 
 #[test]
-#[ignore = "NOT ported: Python has a single backend in Rust (tree-sitter-python); there is no builtin-ast vs tree-sitter pair to compare"]
-fn test_python_tree_sitter_matches_builtin_ast_on_examples() {}
+fn test_python_tree_sitter_matches_builtin_ast_on_examples() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples");
+    let mut n = 0;
+    for e in std::fs::read_dir(dir).unwrap() {
+        let path = e.unwrap().path();
+        if path.extension().is_none_or(|x| x != "py") {
+            continue;
+        }
+        n += 1;
+        let code = std::fs::read_to_string(&path).unwrap();
+        let sig = |a: &FileAst| {
+            (
+                a.functions
+                    .iter()
+                    .map(|f| (f.name.clone(), f.complexity, f.docstring.is_some()))
+                    .collect::<Vec<_>>(),
+                a.classes
+                    .iter()
+                    .map(|c| {
+                        (
+                            c.name.clone(),
+                            c.methods
+                                .iter()
+                                .map(|m| (m.name.clone(), m.complexity))
+                                .collect::<Vec<_>>(),
+                        )
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        };
+        let builtin = pyast::parse_python(path.clone(), &code).unwrap();
+        let tree = parse_for_backend("python", "tree_sitter", path.clone(), &code)
+            .unwrap()
+            .unwrap();
+        assert_eq!(sig(&tree), sig(&builtin), "{}", path.display());
+    }
+    assert!(n >= 2);
+}
 
 #[test]
-#[ignore = "NOT ported: compares ast_backend=python vs auto structural scores on TypeScript; both are the regex path in Rust (backend 'auto' never builds a TS tree)"]
-fn test_enhanced_detector_scores_typescript_structurally() {}
+fn test_enhanced_detector_scores_typescript_structurally() {
+    let info = file_info(&fix("service.ts")).unwrap();
+    let py = detector("python").analyze_file(&info);
+    let auto = detector("auto").analyze_file(&info);
+    assert!(py.structural_score < auto.structural_score);
+    let f = auto.features.as_ref().unwrap();
+    assert!(
+        f["structural"]["avg_cyclomatic_complexity"]
+            .as_f64()
+            .unwrap()
+            > 0.0
+    );
+    // and `python` keeps the regex-only path: every AST-derived metric is 0
+    let f = py.features.as_ref().unwrap();
+    for k in AST_DERIVED {
+        assert_eq!(f["structural"][k], json!(0.0), "{k}");
+    }
+}

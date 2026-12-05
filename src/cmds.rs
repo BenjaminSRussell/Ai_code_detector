@@ -11,11 +11,6 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 pub fn agent_scan(a: AgentArgs) -> i32 {
-    if a.profile {
-        eprintln!(
-            "warning: --profile (dynamic profiling) is not supported by the Rust port; running the static pass only"
-        );
-    }
     let mut sc = match AgentPrepScanner::new(a.config.clone()) {
         Ok(s) => s,
         Err(e) => {
@@ -23,6 +18,7 @@ pub fn agent_scan(a: AgentArgs) -> i32 {
             return 1;
         }
     };
+    sc.enable_profiling = a.profile;
     sc.detector.file_filter.suppressions_file = a.suppressions.clone();
     sc.detector.file_filter.use_suppressions = !a.no_suppressions;
     let findings = match sc.scan(&a.source, !a.quiet) {

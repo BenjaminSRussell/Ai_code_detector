@@ -1,0 +1,11 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "scan {work}/does-not-exist -o {out}",
+   "exit": 1,
+   "stderr": "Error: Path does not exist: <WORK>/w_scan_missing_source/does-not-exist\nTraceback (most recent call last):\n  File \"C:\\Users\\Ben\\Github\\_wt\\_wt\\aicd-old-ref\\src\\ai_code_detector\\cli_enhanced.py\", line 205, in main\n    repo_score = detector.analyze_repo(source, verbose=not quiet)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Ben\\Github\\_wt\\_wt\\aicd-old-ref\\src\\ai_code_detector\\detector_enhanced.py\", line 155, in analyze_repo\n    repo_info = self.git_loader.load(source)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Ben\\Github\\_wt\\_wt\\aicd-old-ref\\src\\ai_code_detector\\ingest\\git_loader.py\", line 75, in load\n    raise ValueError(f\"Path does not exist: {source}\")\nValueError: Path does not exist: <WORK>/w_scan_missing_source/does-not-exist\n",
+   "stdout": "============================================================\nAI Code Detector (Enhanced)\n============================================================\n\nMode: Enhanced (Phase 1 + Phase 2 + Phase 3)\n  ML classifier enabled\n  Embedder: hash\n  Explanations enabled\n  Explainer: template\n\nLoading repository: <WORK>/w_scan_missing_source/does-not-exist\n"
+  }
+ ]
+}

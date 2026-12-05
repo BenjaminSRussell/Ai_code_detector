@@ -4,6 +4,7 @@
 //! commit (see parity/README.md): every feature, score, contribution and explanation for each file in
 //! `parity/corpus`, in both `basic` (heuristics) and `enhanced` (ML + explanations) mode.
 
+use aicd::config::{Config, default_value};
 use aicd::detector::{Detector, Options};
 use aicd::eval::file_info;
 use serde_json::Value;
@@ -45,13 +46,19 @@ fn per_file_scores_match_python() {
             .unwrap();
     let golden = golden.as_object().unwrap();
     assert!(golden.len() >= 60, "golden file looks truncated");
-    let basic = Detector::new(&Options {
+    // These goldens were captured WITHOUT tree-sitter grammars, i.e. `ast_backend: python` (regex-only
+    // features for non-Python files). The tree-sitter path is covered by tests/parity_treesitter.rs.
+    let mk = |opts: Options| {
+        let mut cfg = default_value();
+        cfg["analysis"]["ast_backend"] = "python".into();
+        Detector::with_config(Config::from_value(cfg).unwrap(), &opts).unwrap()
+    };
+    let basic = mk(Options {
         use_ml: false,
         use_explanations: false,
         ..Default::default()
-    })
-    .unwrap();
-    let enhanced = Detector::new(&Options::default()).unwrap();
+    });
+    let enhanced = mk(Options::default());
     let mut errs = vec![];
     for (rel, rec) in golden {
         let path = root().join("corpus").join(rel);

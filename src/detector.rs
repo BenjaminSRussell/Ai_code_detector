@@ -10,7 +10,7 @@ use crate::config::Config;
 use crate::explainer;
 use crate::filter::{self, FileFilter, FileInfo};
 use crate::git::{self, RepoInfo};
-use crate::model::{Classifier, FEATURE_DIM, HashEmbedder};
+use crate::model::{Classifier, Embedder, FEATURE_DIM, HashEmbedder};
 use crate::util::{read_text, sha256_hex};
 use serde_json::json;
 use std::path::{Path, PathBuf};
@@ -49,7 +49,7 @@ pub struct Detector {
     pub aggregator: HeuristicAggregator,
     pub use_ml: bool,
     pub use_explanations: bool,
-    pub embedder: Option<HashEmbedder>,
+    pub embedder: Option<Embedder>,
     pub classifier: Option<Classifier>,
     pub cache: Option<FileCache>,
     strict_parse: bool,
@@ -105,19 +105,16 @@ impl Detector {
         };
         let (mut embedder, mut classifier) = (None, None);
         if opts.use_ml {
-            match opts.embedder.as_str() {
-                "hash" => {}
-                "mlx" => {
-                    crate::qprintln!("Warning: MLX not available, falling back to hash embedder")
-                }
+            let e = match opts.embedder.as_str() {
+                "hash" => Embedder::Hash(HashEmbedder { dim: 256 }),
+                "mlx" => Embedder::Mlx,
                 other => return Err(format!("Unknown backend: {other}")),
-            }
-            let e = HashEmbedder { dim: 256 };
+            };
             let c = match opts.ml_model_path.as_deref().filter(|p| p.exists()) {
                 Some(p) => Classifier::load(p)?,
-                None => Classifier::new_default(e.dim, FEATURE_DIM),
+                None => Classifier::new_default(e.dim(), FEATURE_DIM),
             };
-            if (c.embedding_dim, c.feature_dim) != (e.dim, FEATURE_DIM) {
+            if (c.embedding_dim, c.feature_dim) != (e.dim(), FEATURE_DIM) {
                 return Err(format!(
                     "model {} expects embedding_dim={}, feature_dim={}; this detector produces {}/{} (embedder={}). Retrain with `aicd train` using the same embedder.",
                     opts.ml_model_path
@@ -126,7 +123,7 @@ impl Detector {
                         .unwrap_or_default(),
                     c.embedding_dim,
                     c.feature_dim,
-                    e.dim,
+                    e.dim(),
                     FEATURE_DIM,
                     opts.embedder
                 ));
@@ -280,9 +277,16 @@ impl Detector {
 
     pub fn analyze_content(&self, f: &FileInfo, code: &str, ast: Option<FileAst>) -> FileScore {
         let mut ast = ast;
-        if ast.is_none() && f.language == "python" {
-            match pyast::parse_python(f.path.clone(), code) {
-                Ok(a) => ast = Some(a),
+        if ast.is_none() {
+            // The legacy detector (agent-scan, `strict_parse`) always used the default `python`
+            // backend; the enhanced detector honours `analysis.ast_backend`.
+            let backend = if self.strict_parse {
+                "python"
+            } else {
+                self.config.ast_backend.as_str()
+            };
+            match pyast::parse_for_backend(&f.language, backend, f.path.clone(), code) {
+                Ok(a) => ast = a,
                 Err(()) if self.strict_parse => {
                     return FileScore {
                         file_path: f.relative_path.clone(),

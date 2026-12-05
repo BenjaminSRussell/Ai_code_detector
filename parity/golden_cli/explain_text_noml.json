@@ -1,0 +1,10 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "explain {corpus}/fixtures/human/lru.py --no-ml",
+   "exit": 0,
+   "stdout": "<CORPUS>/fixtures/human/lru.py: AI probability 10.8%\nThis code has an AI probability of 10.8% based on overall patterns.\n"
+  }
+ ]
+}

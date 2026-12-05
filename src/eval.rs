@@ -299,11 +299,14 @@ pub fn file_info(path: &Path) -> Result<FileInfo, String> {
 pub fn featurize(det: &Detector, path: &Path) -> Result<(Vec<f64>, Vec<f64>), String> {
     let info = file_info(path)?;
     let code = read_text(path).map_err(|e| e.to_string())?;
-    let ast = if info.language == "python" {
-        pyast::parse_python(path.to_path_buf(), &code).ok()
-    } else {
-        None
-    };
+    let ast = pyast::parse_for_backend(
+        &info.language,
+        &det.config.ast_backend,
+        path.to_path_buf(),
+        &code,
+    )
+    .ok()
+    .flatten();
     let sty = det
         .stylometry
         .analyze_file(&code, &info.language, ast.as_ref());

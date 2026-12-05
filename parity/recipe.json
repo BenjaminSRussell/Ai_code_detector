@@ -1,0 +1,22 @@
+{
+  "branch": "main",
+  "steps": [
+    {"write": {"ai_like.py": {"from": "ai_like.py"}, "human.py": {"from": "human.py"}, "README.md": {"from": "README.md"}, ".aicdignore": {"from": "aicdignore.txt"}, "changed.txt": {"from": "changed.txt"}, "node_modules/skip.js": {"from": "node_modules/skip.js"}},
+     "commit": {"author": "Alice", "email": "alice@example.com", "date": "2024-01-01T10:00:00+0000", "message": "Initial commit"}},
+    {"write": {"dup_a.py": {"from": "dup_a.py"}, "dup_b.py": {"from": "dup_b.py"}},
+     "commit": {"author": "Alice", "email": "alice@example.com", "date": "2024-01-05T10:00:00+0000", "message": "update"}},
+    {"write": {"debt.py": {"from": "debt.py"}, "validator.py": {"from": "validator.py"}},
+     "commit": {"author": "Bob", "email": "bob@example.com", "date": "2024-02-01T09:30:00+0000", "message": "Add debt module\n\nCo-Authored-By: Claude <noreply@anthropic.com>"}},
+    {"git": [["checkout", "-q", "-b", "feature"]]},
+    {"write": {"web.ts": {"from": "web.ts"}, "svc.go": {"from": "svc.go"}, "lib.rs": {"from": "lib.rs"}},
+     "commit": {"author": "Bob", "email": "bob@example.com", "date": "2024-02-10T12:00:00+0000", "message": "Add polyglot files"}},
+    {"git": [["checkout", "-q", "main"]]},
+    {"write": {"broken.py": {"from": "broken.py"}, "third_party/vendored.py": {"from": "third_party/vendored.py"}, "gen_pb2.py": {"from": "gen_pb2.py"}},
+     "commit": {"author": "Alice", "email": "alice@example.com", "date": "2024-02-12T08:00:00+0000", "message": "fix"}},
+    {"git": [["merge", "-q", "--no-ff", "-m", "Merge feature", "feature"]],
+     "env": {"author": "Alice", "email": "alice@example.com", "date": "2024-02-15T08:00:00+0000"}},
+    {"write": {"ai_like.py": {"text_append": "\n# touched\n"}, "dup_b.py": null},
+     "git": [["mv", "human.py", "human_renamed.py"]],
+     "commit": {"author": "Alice", "email": "alice@example.com", "date": "2024-03-01T08:00:00+0000", "message": "Rename and tweak\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"}}
+  ]
+}

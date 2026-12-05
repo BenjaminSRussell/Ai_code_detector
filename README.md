@@ -132,7 +132,15 @@ AI-generated repositories often show:
 
 ## Parsing backends
 
-Structural metrics such as cyclomatic complexity, docstring ratio, try/except ratio, unused imports and unreachable code need a syntax tree. In the Rust port **Python** files are parsed with tree-sitter-python (replacing CPython's `ast`; results are bit-for-bit equal to the original on the parity corpus). **JS / TS / Go / Rust and everything else use the regex fallback**, exactly what the original did when its optional tree-sitter grammars were not installed. The optional tree-sitter backends for those languages are *not ported* (see "Port status" below); `analysis.ast_backend` is accepted for config compatibility.
+Structural metrics such as cyclomatic complexity, docstring ratio, try/except ratio, unused imports and unreachable code need a syntax tree. Set `analysis.ast_backend` (default `auto`):
+
+| backend | Python | JS / TS / TSX / Go / Rust | everything else |
+|---|---|---|---|
+| `python` | tree-sitter-python (replaces CPython's `ast`; equal to the original on the parity corpus) | regex-only features | regex-only |
+| `auto` (default) | same as `python` | tree-sitter (`tree-sitter-javascript`, `-typescript` incl. TSX, `-go`, `-rust`): functions, classes/impls, imports, complexity, doc comments (JSDoc / `///` / Go comment blocks), try ratio, unused imports, unreachable code from the syntax tree | regex-only |
+| `tree_sitter` | the generic tree-sitter walker (as the original's `tree_sitter` backend) | tree-sitter | regex-only |
+
+The original made the non-Python backends optional (`pip install 'ai-code-detector[treesitter]'`); here the grammars are compiled in, so `auto` always means "use them". Set `ast_backend: python` for the old no-grammar behaviour. The environment variable `AICD_AST_BACKEND` overrides the config value (used by the parity harness, see `parity/README.md`). The legacy `agent-scan` detector always used the `python` backend and still does. Parity with the original running with grammars installed is checked by `tests/parity_treesitter.rs` against `parity/golden_ts.json`.
 
 - Repository-level git-history signals still cover the whole repo.
 
@@ -399,11 +407,9 @@ Issues: https://github.com/BenjaminSRussell/Ai_code_detector/issues
 
 ## Port status (Rust)
 
-This tool was converted from Python to Rust. Verified against the original (see `parity/README.md`, CI jobs `parity` and `parity-live`): per-file features, scores, contributions and explanations for 64 real files in basic and enhanced mode (1e-9), and 19 CLI scenarios (scan in every format, agent-scan, gate, explain, train, eval, store/incremental/history).
+This tool was converted from Python to Rust. Verified against the original (see `parity/README.md`, CI jobs `parity` and `parity-live`): per-file features, scores, contributions and explanations for 64 real files in basic and enhanced mode (1e-9), and 19 CLI scenarios (scan in every format, agent-scan, gate, explain, train, eval, store/incremental/history), plus `agent-scan --profile` (spawns python3/python running pytest under cProfile; `parity/golden_profile.json`, wall-clock seconds masked; needs a Python with pytest, otherwise warns and runs the static pass only).
 
 **NOT verified / not ported:**
-- tree-sitter backends for JS/TS/Go/Rust (regex fallback only; matches the original's default environment).
-- MLX embedder and Qwen explainer backends (fall back to the hash embedder and templates, as the original did without MLX).
-- `--profile` dynamic profiler (cProfile on the scanned repo's pytest): accepted with a warning, static pass only.
+- MLX / Qwen: nothing to port beyond what is done. In the original, `MLXCodeEmbedder`'s model load/encode code is commented out (it always returns a deterministic 768-dim fallback embedding, reproduced and parity-tested in `tests/parity_mlx.rs`), and no CLI flag can pass a Qwen model path, so `--explainer qwen` always produced the template explanation. A real candle/MLX LLM backend would be a new feature with no reference behaviour; not added.
 - Python files CPython parses but tree-sitter-python does not (exotic syntax) were not exhaustively tested.
 - File discovery order is sorted (the original used arbitrary `os.walk` order); scores are order independent except tie-breaks in ranked lists.

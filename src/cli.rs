@@ -5,7 +5,6 @@ use crate::detector::{Detector, Options};
 use crate::report;
 use crate::store::{self, ScanStore};
 use clap::{ArgAction, Parser, Subcommand, ValueEnum};
-use serde_json::json;
 use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 
@@ -161,7 +160,7 @@ pub struct AgentArgs {
     /// Output directory for findings (defaults to the scanned repo root)
     #[arg(short, long)]
     pub output: Option<PathBuf>,
-    /// Accepted for compatibility; dynamic profiling is not available in the Rust port
+    /// Also run an opt-in dynamic profiling pass (executes code from the scanned repo)
     #[arg(long)]
     pub profile: bool,
     /// Also write ai_scan_findings.sarif (SARIF 2.1.0 for GitHub code scanning)
@@ -422,7 +421,7 @@ fn scan(a: ScanArgs) -> i32 {
             embedder: &embedder,
             explainer: &explainer,
             feature_dim: crate::model::FEATURE_DIM,
-            parsers: json!({"backend": det.config.ast_backend, "python": "tree-sitter"}),
+            parsers: crate::analysis::tsast::parser_fingerprint(&det.config.ast_backend),
         });
         det.cache = Some(FileCache::new(db, key, a.force_full));
     }
