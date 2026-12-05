@@ -1,0 +1,6 @@
+{"path": "{corpus}/fixtures/ai/user_manager.py", "label": 1}
+{"path": "{corpus}/fixtures/ai/calculator.py", "label": 1}
+{"path": "{corpus}/fixtures/ai/config_loader.py", "label": 1}
+{"path": "{corpus}/fixtures/human/semver.py", "label": 0}
+{"path": "{corpus}/fixtures/human/tail.py", "label": 0}
+{"path": "{corpus}/fixtures/human/csvsum.py", "label": 0}

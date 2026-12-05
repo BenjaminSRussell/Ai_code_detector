@@ -32,9 +32,8 @@ A probabilistic forensics tool for detecting AI-generated code in GitHub reposit
 ```bash
 git clone https://github.com/BenjaminSRussell/Ai_code_detector.git
 cd Ai_code_detector
-pip install -r requirements.txt
-pip install -e .
-# One console script: aicd (or: python -m ai_code_detector ...)
+cargo install --locked --path .      # installs the single `aicd` binary
+# or, from a checkout: cargo build --release  ->  target/release/aicd
 ```
 
 ## Quick Start
@@ -62,7 +61,7 @@ aicd explain src/foo.py --model model.json
 
 `aicd scan` exits with 0 for low, 1 for moderate, and 2 for high AI probability.
 
-> **Deprecated:** `ai-code-detector`, `ai-code-detector-enhanced`, `ai-code-detector-agent-scan`, and `python -m ai_code_detector <repo>` still work for one release but print a notice. Use `aicd scan --mode basic`, `aicd scan`, and `aicd agent-scan` instead.
+> **Note:** the pre-1.0 Python console scripts (`ai-code-detector`, `ai-code-detector-enhanced`, `ai-code-detector-agent-scan`, `python -m ai_code_detector <repo>`) were removed in the Rust port; use `aicd scan --mode basic`, `aicd scan` and `aicd agent-scan`.
 
 ## Example — one scan, end to end
 
@@ -131,88 +130,16 @@ AI-generated repositories often show:
 - File creation bursts: Most files created simultaneously
 - Dense timeline: Complete repo created in days/hours
 
-## Parsing backends (tree-sitter)
+## Parsing backends
 
-Structural metrics such as cyclomatic complexity, docstring ratio, try/except ratio, unused imports and unreachable code need a syntax tree. The backend is set by `analysis.ast_backend` in the config (`configs/default.yaml`):
+Structural metrics such as cyclomatic complexity, docstring ratio, try/except ratio, unused imports and unreachable code need a syntax tree. In the Rust port **Python** files are parsed with tree-sitter-python (replacing CPython's `ast`; results are bit-for-bit equal to the original on the parity corpus). **JS / TS / Go / Rust and everything else use the regex fallback**, exactly what the original did when its optional tree-sitter grammars were not installed. The optional tree-sitter backends for those languages are *not ported* (see "Port status" below); `analysis.ast_backend` is accepted for config compatibility.
 
-| `ast_backend` | Python | JS / TS / TSX / Go / Rust | Everything else |
-|---|---|---|---|
-| `auto` (default) | builtin `ast` | tree-sitter if installed, else regex | regex |
-| `tree_sitter` | tree-sitter | tree-sitter if installed, else regex | regex |
-| `python` | builtin `ast` | regex | regex |
-
-Install the grammars with `pip install "ai-code-detector[treesitter]"`.
-
-**What changes for a TypeScript file** (from `tests/fixtures/tree_sitter/service.ts`, asserted in `tests/test_tree_sitter.py`):
-
-| Metric | Regex fallback | Tree-sitter |
-|---|---|---|
-| avg cyclomatic complexity | 0 | 2.8 (if/for/catch/case/ternary/`&&`/`\|\|`/`??`) |
-| complexity-to-docstring ratio | 0 | > 0 (only JSDoc `/** */` counts as documentation) |
-| try/except ratio | 0 | 0.2 |
-| unused import ratio | 0 | 0.2 (uses local names, so `{ get as httpGet }` counts as `httpGet`) |
-| unreachable code | 0 | 0.2 (a statement after `return`/`throw`/`break`/`continue` in the same block) |
-| generic exceptions, print-on-error, missing cleanup | text patterns | same text patterns |
-
-Go uses `//` doc comments directly above a declaration, and methods count as functions. Rust uses `///` doc comments, and `impl` blocks count as classes. Running Python through tree-sitter gives the same functions, classes and complexities as the builtin parser on `examples/`. The difference is imports: tree-sitter records alias names.
-
-Without the grammars, tests marked `treesitter` are skipped with a reason. CI runs them in the `test-treesitter` job.
-
-## Configuration
-
-Customize detection via YAML config:
-
-```yaml
-ingestion:
-  supported_extensions:
-    - .py
-    - .js
-  excluded_dirs:
-    - node_modules
-    - dist
-  max_file_size_mb: 1
-
-scoring:
-  weights:
-    stylometry: 0.4
-    structural: 0.4
-    history: 0.2
-```
-
-## Suppressions (`.aicdignore`)
-
-Vendored, generated, or third-party code drowns out real signal. List it in a `.aicdignore` file at the repo root. Every scan picks it up automatically: `aicd scan`, `aicd agent-scan`, and the legacy commands.
-
-```gitignore
-# pattern                 # rationale (shown in reports)
-third_party/              # vendored deps, reviewed upstream
-**/*_pb2.py               # protoc output
-build/generated/*.rs      # codegen
-!build/generated/keep.rs  # re-include a hand-written file (last match wins)
-```
-
-- Syntax is gitignore-like. A pattern containing `/` is anchored at the repo root; otherwise it matches a file or directory name at any depth. A trailing `/` matches directories only. `*` and `?` stay within one path segment, `**` crosses segments, and `!` re-includes.
-- Suppressed files are **not analyzed**. They don't count toward the repository score, the `scan` exit code (the fail gate), top-suspicious files, or agent-scan findings.
-- Every JSON report carries the omission, so nothing disappears silently:
-
-  ```json
-  "suppressed": {
-    "count": 2,
-    "source": "/repo/.aicdignore",
-    "rules": [{"pattern": "third_party/", "rationale": "vendored deps", "count": 1}],
-    "paths": ["api_pb2.py", "third_party/lib/vendored.py"],
-    "paths_truncated": false
-  }
-  ```
-
-  Markdown reports show a "Suppressed" line when the count is non-zero.
-- `--suppressions FILE` uses a different file, for example a stricter CI-only list. `--no-suppressions` scans everything.
 - Repository-level git-history signals still cover the whole repo.
 
 CI example (fails only on high AI probability; suppressed paths never trip the gate):
 
 ```yaml
-- run: pip install git+https://github.com/BenjaminSRussell/Ai_code_detector.git
+- run: cargo install --locked --git https://github.com/BenjaminSRussell/Ai_code_detector.git
 - name: AI code gate
   run: |
     set +e
@@ -225,21 +152,18 @@ CI example (fails only on high AI probability; suppressed paths never trip the g
 ## Project Structure
 
 ```
-ai-code-detector/
-├── src/ai_code_detector/    # the installable package
-│   ├── ingest/              # Repository loading and file filtering
-│   ├── analysis/            # Feature extraction
-│   ├── model/               # Scoring, embeddings, classifier, explainer
-│   ├── report/              # Report generation
-│   ├── configs/default.yaml # Default config (shipped in the wheel)
-│   ├── detector.py          # Phase 1 detector
-│   ├── detector_enhanced.py # Phase 1+2+3 detector
-│   ├── agent_scan.py        # Agent-prep scanner
-│   ├── aicd.py              # aicd: scan / agent-scan / explain / train
-│   ├── cli.py               # (deprecated) ai-code-detector
-│   ├── cli_enhanced.py      # aicd scan (was ai-code-detector-enhanced)
-│   └── cli_agent_scan.py    # aicd agent-scan (was ai-code-detector-agent-scan)
-├── tests/                   # Test suite (pytest)
+aicd/
+├── Cargo.toml
+├── src/
+│   ├── main.rs / cli.rs / cmds.rs   # aicd: scan / agent-scan / explain / train / gate / eval / history
+│   ├── detector.rs, agent_scan.rs   # Phase 1+2+3 detector, agent-prep scanner
+│   ├── analysis/                    # Feature extraction (stylometry, structural, history, SATD, ...)
+│   ├── model.rs, aggregator.rs, explainer.rs
+│   ├── report/                      # JSON / Markdown / SARIF / HTML reports
+│   ├── store.rs, cache.rs           # SQLite scan history + incremental cache
+│   └── default.yaml                 # Default config (embedded in the binary)
+├── tests/                           # Rust tests (ported from the original pytest suite) + fixtures
+├── parity/                          # Parity harness vs. the original Python (see parity/README.md)
 └── STATUS.txt           # Current project status
 ```
 
@@ -266,7 +190,7 @@ Each run **appends** a row to `scans`. Earlier runs are never updated or deleted
 | `verdicts` | repo verdict, plus each file at or above the file threshold (`scoring.thresholds.file_threshold`, default 0.6) | verdict, with the explanation when there is one |
 
 **Schema and migrations:** every table is created with `CREATE TABLE IF NOT EXISTS`, and the schema version is kept in `PRAGMA user_version` (currently 1).
-- Opening a database runs any missing migrations in order (`_MIGRATIONS` in `src/ai_code_detector/store.py`).
+- Opening a database runs any missing migrations in order (`MIGRATIONS` in `src/store.rs`).
 - A database written by a newer aicd is refused rather than downgraded.
 
 There's no separate migration script: open the database with aicd, or apply `_SCHEMA_V1` yourself.
@@ -342,7 +266,7 @@ permissions:
   security-events: write
 steps:
   - uses: actions/checkout@v4
-  - run: pip install git+https://github.com/BenjaminSRussell/Ai_code_detector.git
+  - run: cargo install --locked --git https://github.com/BenjaminSRussell/Ai_code_detector.git
   - run: aicd scan . --mode basic -q -f sarif -o aicd || true   # exit code gates separately
   - uses: github/codeql-action/upload-sarif@v3
     with:
@@ -380,8 +304,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
+      - uses: dtolnay/rust-toolchain@stable
       - uses: BenjaminSRussell/Ai_code_detector@main
         env:
           AICD_THRESHOLD: ${{ vars.AICD_THRESHOLD }}   # unset → 0.7
@@ -407,7 +330,7 @@ With `--quiet` (the hook default) it stays silent when the commit passes and pri
 - a vendored file suppressed by `.aicdignore`
 - a README that is skipped
 
-`tests/test_gate.py` commits it onto a base branch in a temp git repo, takes the same `git diff` the Action uses, and asserts the outcome. To reproduce by hand:
+`tests/gate.rs` commits it onto a base branch in a temp git repo, takes the same `git diff` the Action uses, and asserts the outcome. To reproduce by hand:
 
 ```bash
 aicd gate --root tests/fixtures/gate_pr generated_helper.py hand_written.py third_party/vendored.py README.md -t 0.4
@@ -416,7 +339,7 @@ aicd gate --root tests/fixtures/gate_pr generated_helper.py hand_written.py thir
 ## Evaluation (labeled set, ROC / calibration)
 
 ```bash
-python scripts/eval_harness.py --manifest datasets/manifest.yaml --train   # same as: aicd eval --train
+aicd eval --manifest datasets/manifest.yaml --train
 ```
 
 The harness writes these files to `reports/eval/` (gitignored):
@@ -473,3 +396,14 @@ MIT License
 ## Contact
 
 Issues: https://github.com/BenjaminSRussell/Ai_code_detector/issues
+
+## Port status (Rust)
+
+This tool was converted from Python to Rust. Verified against the original (see `parity/README.md`, CI jobs `parity` and `parity-live`): per-file features, scores, contributions and explanations for 64 real files in basic and enhanced mode (1e-9), and 19 CLI scenarios (scan in every format, agent-scan, gate, explain, train, eval, store/incremental/history).
+
+**NOT verified / not ported:**
+- tree-sitter backends for JS/TS/Go/Rust (regex fallback only; matches the original's default environment).
+- MLX embedder and Qwen explainer backends (fall back to the hash embedder and templates, as the original did without MLX).
+- `--profile` dynamic profiler (cProfile on the scanned repo's pytest): accepted with a warning, static pass only.
+- Python files CPython parses but tree-sitter-python does not (exotic syntax) were not exhaustively tested.
+- File discovery order is sorted (the original used arbitrary `os.walk` order); scores are order independent except tie-breaks in ranked lists.

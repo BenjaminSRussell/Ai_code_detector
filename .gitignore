@@ -79,3 +79,6 @@ checkpoints/
 
 # Eval harness output (#11)
 reports/
+
+# Rust
+/target/
