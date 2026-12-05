@@ -135,7 +135,7 @@ def csv_close(a, b):
 
 
 def compare_text(got, want, path, errs):
-    got, want = (re.sub(r"Commit [0-9a-f]{8}", "Commit <SHA8>", x) for x in (got, want))
+    got, want = (re.sub(r"\bCommit [0-9a-f]{8}\b", "Commit <SHA8>", x) for x in (got, want))
     try:
         g, w = json.loads(got), json.loads(want)
     except ValueError:
