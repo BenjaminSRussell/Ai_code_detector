@@ -68,6 +68,7 @@ def norm_text(s: str, roots: dict) -> str:
     s = re.sub(r"\d{4}-\d\d-\d\d \d\d:\d\d UTC", "<TS>", s)
     s = re.sub(r"\b[0-9a-f]{12}\b", "<SHA12>", s)
     s = re.sub(r'("analysis_key": ")[0-9a-f]{24}', r"<KEY>", s)
+    s = re.sub(r"\bCommit [0-9a-f]{8}\b", "Commit <SHA8>", s)  # commit ids depend on the checkout's line endings
     s = re.sub(r"\r\n", "\n", s)
     return s
 
@@ -134,6 +135,7 @@ def csv_close(a, b):
 
 
 def compare_text(got, want, path, errs):
+    got, want = (re.sub(r"Commit [0-9a-f]{8}", "Commit <SHA8>", x) for x in (got, want))
     try:
         g, w = json.loads(got), json.loads(want)
     except ValueError:
@@ -159,6 +161,10 @@ def mask_abs_fingerprints(d):
     """The original embeds ABSOLUTE paths in some SARIF findings, so their fingerprints are machine-specific."""
     if isinstance(d, dict) and "runs" in d:
         for run in d["runs"]:
+            drv = run.get("tool", {}).get("driver", {})
+            for k in ("version", "semanticVersion"):  # package metadata: 0.0.0 when the original runs from source
+                if k in drv:
+                    drv[k] = "<V>"
             for r in run.get("results", []):
                 uri = r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] if r.get("locations") else ""
                 if uri.startswith("<") and "partialFingerprints" in r:
