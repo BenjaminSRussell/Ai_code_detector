@@ -1,0 +1,10 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "gate --root {repo} --mode enhanced --paths-from {repo}/changed.txt -q --threshold 0.9",
+   "exit": 0,
+   "stdout": ""
+  }
+ ]
+}

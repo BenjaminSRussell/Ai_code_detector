@@ -1,0 +1,10 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "gate --root {repo} -q human_renamed.py",
+   "exit": 0,
+   "stdout": ""
+  }
+ ]
+}

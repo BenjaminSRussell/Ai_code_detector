@@ -8,7 +8,7 @@
   name: aicd AI-code gate
   description: Fail the commit if a staged source file's AI probability is above the threshold.
   entry: aicd gate --quiet
-  language: python
+  language: rust
   types_or: [python, javascript, jsx, ts, tsx, go, rust]
   pass_filenames: true
   require_serial: true
