@@ -1,0 +1,13 @@
+ingestion:
+  supported_extensions: [".py", ".ts"]
+  excluded_dirs: ["node_modules", ".git"]
+  max_file_size_mb: 1
+features:
+  stylometry:
+    comment_boilerplate_patterns: ["touched", "Parse"]
+    generic_names: ["handle", "stripped_line"]
+  history:
+    burst_threshold: 5
+scoring:
+  weights: {stylometry: 0.5, structural: 0.3, history: 0.4}
+  thresholds: {file_threshold: 0.3}

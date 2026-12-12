@@ -1,0 +1,10 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "explain {corpus}/examples/sample_ai_code.py --json",
+   "exit": 0,
+   "stdout": "{\n  \"file\": \"<CORPUS>/examples/sample_ai_code.py\",\n  \"ai_probability\": 0.4338,\n  \"confidence\": 0.0,\n  \"explanation\": \"This code has a 43.4% AI probability. It contains boilerplate documentation with generic phrases like 'This function' and 'Args:', which are common in AI-generated code. The code also shows it uses generic exception handling (catch-all 'except exception' blocks) instead of specific exception types, which ai tends to generate., and it contains unused or dead code (100% of functions are never called), suggesting ai-generated scaffolding that wasn't fully integrated.\"\n}\n"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "args": "train {work}/labels.jsonl -o {out}/model.json --epochs 30",
+   "exit": 0,
+   "stdout": "Epoch 0: loss=0.6873, acc=0.5000\nEpoch 10: loss=0.5529, acc=1.0000\nEpoch 20: loss=0.4744, acc=1.0000\nModel saved to <WORK>/w_train_and_explain/out/model.json\ntrained on 6 files: final loss 0.4182, accuracy 1.000 -> <WORK>/w_train_and_explain/out/model.json\n"
+  },
+  {
+   "args": "explain {corpus}/examples/sample_ai_code.py --model {out}/model.json --json",
+   "exit": 0,
+   "stdout": "Model loaded from <WORK>/w_train_and_explain/out/model.json\n{\n  \"file\": \"<CORPUS>/examples/sample_ai_code.py\",\n  \"ai_probability\": 0.5273,\n  \"confidence\": 0.0,\n  \"explanation\": \"This code has a 52.7% AI probability. It contains boilerplate documentation with generic phrases like 'This function' and 'Args:', which are common in AI-generated code. The code also shows it uses generic exception handling (catch-all 'except exception' blocks) instead of specific exception types, which ai tends to generate., and it contains unused or dead code (100% of functions are never called), suggesting ai-generated scaffolding that wasn't fully integrated.\"\n}\n"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+parity/corpus/crlf_unicode.py -text
+parity/golden_cli/** -text
+*.rs text eol=lf

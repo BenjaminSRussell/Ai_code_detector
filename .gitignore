@@ -79,3 +79,10 @@ checkpoints/
 
 # Eval harness output (#11)
 reports/
+
+# Rust
+/target/
+
+# parity goldens/recipes are data, not artifacts
+!parity/**/*.json
+!tests/fixtures/**/*.json

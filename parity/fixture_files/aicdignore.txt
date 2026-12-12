@@ -1,0 +1,2 @@
+third_party/   # vendored
+**/*_pb2.py   # protoc output

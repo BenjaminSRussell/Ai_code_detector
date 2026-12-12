@@ -1,0 +1,5554 @@
+{
+ "parity/corpus/other/lib.rs": {
+  "auto": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  }
+ },
+ "parity/corpus/other/server.go": {
+  "auto": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  }
+ },
+ "parity/corpus/other/service.ts": {
+  "auto": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  },
+  "python": {
+   "ai_probability": 0.17901785714285717,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.15,
+   "stylometry_score": 0.2080357142857143
+  },
+  "tree_sitter": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  }
+ },
+ "parity/fixture_files/ai_like.py": {
+  "auto": {
+   "ai_probability": 0.5214077584366209,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "Initialize the DataManager.",
+        "end": 59,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self"
+        ],
+        "returns_type": null,
+        "start": 55,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "This method handles the request.\n\nArgs:\n    request: The request to handle\n\nReturns:\n    The response",
+        "end": 80,
+        "is_async": false,
+        "name": "handle_request",
+        "params": [
+         "self",
+         "request"
+        ],
+        "returns_type": null,
+        "start": 61,
+        "unreachable": null
+       },
+       {
+        "complexity": 1,
+        "docstring": "This method processes data.\n\nArgs:\n    data: The data to process\n\nReturns:\n    The processed data",
+        "end": 92,
+        "is_async": false,
+        "name": "process",
+        "params": [
+         "self",
+         "data"
+        ],
+        "returns_type": null,
+        "start": 82,
+        "unreachable": null
+       }
+      ],
+      "name": "DataManager"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "This function processes the input data.\n\nArgs:\n    data: The data to process\n\nReturns:\n    The processed result",
+      "end": 33,
+      "is_async": false,
+      "name": "process_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function helps with processing.\n\nArgs:\n    value: The value to help with\n\nReturns:\n    The helper result",
+      "end": 47,
+      "is_async": false,
+      "name": "helper_function",
+      "params": [
+       "value"
+      ],
+      "returns_type": null,
+      "start": 36,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function is never called.",
+      "end": 99,
+      "is_async": false,
+      "name": "unused_function",
+      "params": [],
+      "returns_type": null,
+      "start": 95,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function also helps.",
+      "end": 107,
+      "is_async": false,
+      "name": "another_helper",
+      "params": [],
+      "returns_type": null,
+      "start": 102,
+      "unreachable": null
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.4285714285714286,
+     "complexity_to_docstring_ratio": 53.642857142857146,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2857142857142857,
+     "unreachable_code_score": 0.14285714285714285,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 76.76923076923077,
+     "avg_identifier_length": 5.329032258064516,
+     "avg_line_length": 15.796296296296296,
+     "boilerplate_comment_score": 1.0,
+     "code_duplication_score": 0.02631578947368421,
+     "comment_to_code_ratio": 0.7307692307692307,
+     "generic_name_ratio": 0.25161290322580643,
+     "identifier_entropy": 4.548690405969715,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2222222222222222,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.23076923076923078
+    }
+   },
+   "structural_score": 0.557142857142857,
+   "stylometry_score": 0.4856726597303847
+  },
+  "python": {
+   "ai_probability": 0.5214077584366209,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "Initialize the DataManager.",
+        "end": 59,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self"
+        ],
+        "returns_type": null,
+        "start": 55,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "This method handles the request.\n\nArgs:\n    request: The request to handle\n\nReturns:\n    The response",
+        "end": 80,
+        "is_async": false,
+        "name": "handle_request",
+        "params": [
+         "self",
+         "request"
+        ],
+        "returns_type": null,
+        "start": 61,
+        "unreachable": null
+       },
+       {
+        "complexity": 1,
+        "docstring": "This method processes data.\n\nArgs:\n    data: The data to process\n\nReturns:\n    The processed data",
+        "end": 92,
+        "is_async": false,
+        "name": "process",
+        "params": [
+         "self",
+         "data"
+        ],
+        "returns_type": null,
+        "start": 82,
+        "unreachable": null
+       }
+      ],
+      "name": "DataManager"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "This function processes the input data.\n\nArgs:\n    data: The data to process\n\nReturns:\n    The processed result",
+      "end": 33,
+      "is_async": false,
+      "name": "process_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function helps with processing.\n\nArgs:\n    value: The value to help with\n\nReturns:\n    The helper result",
+      "end": 47,
+      "is_async": false,
+      "name": "helper_function",
+      "params": [
+       "value"
+      ],
+      "returns_type": null,
+      "start": 36,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function is never called.",
+      "end": 99,
+      "is_async": false,
+      "name": "unused_function",
+      "params": [],
+      "returns_type": null,
+      "start": 95,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function also helps.",
+      "end": 107,
+      "is_async": false,
+      "name": "another_helper",
+      "params": [],
+      "returns_type": null,
+      "start": 102,
+      "unreachable": null
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.4285714285714286,
+     "complexity_to_docstring_ratio": 53.642857142857146,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2857142857142857,
+     "unreachable_code_score": 0.14285714285714285,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 76.76923076923077,
+     "avg_identifier_length": 5.329032258064516,
+     "avg_line_length": 15.796296296296296,
+     "boilerplate_comment_score": 1.0,
+     "code_duplication_score": 0.02631578947368421,
+     "comment_to_code_ratio": 0.7307692307692307,
+     "generic_name_ratio": 0.25161290322580643,
+     "identifier_entropy": 4.548690405969715,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2222222222222222,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.23076923076923078
+    }
+   },
+   "structural_score": 0.557142857142857,
+   "stylometry_score": 0.4856726597303847
+  },
+  "tree_sitter": {
+   "ai_probability": 0.5178363298651923,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "Initialize the DataManager.",
+        "end": 59,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self"
+        ],
+        "returns_type": null,
+        "start": 55,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": "This method handles the request.\n\n        Args:\n            request: The request to handle\n\n        Returns:\n            The response",
+        "end": 80,
+        "is_async": false,
+        "name": "handle_request",
+        "params": [
+         "self",
+         "request"
+        ],
+        "returns_type": null,
+        "start": 61,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": "This method processes data.\n\n        Args:\n            data: The data to process\n\n        Returns:\n            The processed data",
+        "end": 92,
+        "is_async": false,
+        "name": "process",
+        "params": [
+         "self",
+         "data"
+        ],
+        "returns_type": null,
+        "start": 82,
+        "unreachable": false
+       }
+      ],
+      "name": "DataManager"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "This function processes the input data.\n\n    Args:\n        data: The data to process\n\n    Returns:\n        The processed result",
+      "end": 33,
+      "is_async": false,
+      "name": "process_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function helps with processing.\n\n    Args:\n        value: The value to help with\n\n    Returns:\n        The helper result",
+      "end": 47,
+      "is_async": false,
+      "name": "helper_function",
+      "params": [
+       "value"
+      ],
+      "returns_type": null,
+      "start": 36,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function is never called.",
+      "end": 99,
+      "is_async": false,
+      "name": "unused_function",
+      "params": [],
+      "returns_type": null,
+      "start": 95,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": "This function also helps.",
+      "end": 107,
+      "is_async": false,
+      "name": "another_helper",
+      "params": [],
+      "returns_type": null,
+      "start": 102,
+      "unreachable": false
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.4285714285714286,
+     "complexity_to_docstring_ratio": 63.54761904761905,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2857142857142857,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 76.76923076923077,
+     "avg_identifier_length": 5.329032258064516,
+     "avg_line_length": 15.796296296296296,
+     "boilerplate_comment_score": 1.0,
+     "code_duplication_score": 0.02631578947368421,
+     "comment_to_code_ratio": 0.7307692307692307,
+     "generic_name_ratio": 0.25161290322580643,
+     "identifier_entropy": 4.548690405969715,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2222222222222222,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.23076923076923078
+    }
+   },
+   "structural_score": 0.5499999999999999,
+   "stylometry_score": 0.4856726597303847
+  }
+ },
+ "parity/fixture_files/broken.py": {
+  "auto": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": "syntax",
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 0.0,
+     "avg_identifier_length": 6.0,
+     "avg_line_length": 8.0,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 2.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": "syntax",
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 0.0,
+     "avg_identifier_length": 6.0,
+     "avg_line_length": 8.0,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 2.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.15000000000000002,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 2,
+      "is_async": false,
+      "name": "broken",
+      "params": [],
+      "returns_type": null,
+      "start": 1,
+      "unreachable": false
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 0.0,
+     "avg_identifier_length": 6.0,
+     "avg_line_length": 8.0,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 2.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.1,
+   "stylometry_score": 0.2
+  }
+ },
+ "parity/fixture_files/debt.py": {
+  "auto": {
+   "ai_probability": 0.18055555555555555,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 31,
+        "is_async": false,
+        "name": "lookup",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 27,
+        "unreachable": null
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 36,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "self",
+         "keys"
+        ],
+        "returns_type": null,
+        "start": 33,
+        "unreachable": null
+       }
+      ],
+      "name": "Cache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 8,
+      "is_async": false,
+      "name": "fib",
+      "params": [
+       "n"
+      ],
+      "returns_type": null,
+      "start": 6,
+      "unreachable": null
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "pairs",
+      "params": [
+       "rows"
+      ],
+      "returns_type": null,
+      "start": 11,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 23,
+      "is_async": false,
+      "name": "norm",
+      "params": [
+       "x"
+      ],
+      "returns_type": null,
+      "start": 21,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "json",
+     "re"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.8,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 0.3333333333333333,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.0,
+     "avg_identifier_length": 3.6103896103896105,
+     "avg_line_length": 18.64864864864865,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.18518518518518517,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.239412621282554,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.17777777777777778,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14333333333333334,
+   "stylometry_score": 0.2177777777777778
+  },
+  "python": {
+   "ai_probability": 0.18055555555555555,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 31,
+        "is_async": false,
+        "name": "lookup",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 27,
+        "unreachable": null
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 36,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "self",
+         "keys"
+        ],
+        "returns_type": null,
+        "start": 33,
+        "unreachable": null
+       }
+      ],
+      "name": "Cache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 8,
+      "is_async": false,
+      "name": "fib",
+      "params": [
+       "n"
+      ],
+      "returns_type": null,
+      "start": 6,
+      "unreachable": null
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "pairs",
+      "params": [
+       "rows"
+      ],
+      "returns_type": null,
+      "start": 11,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 23,
+      "is_async": false,
+      "name": "norm",
+      "params": [
+       "x"
+      ],
+      "returns_type": null,
+      "start": 21,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "json",
+     "re"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 1.8,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 0.3333333333333333,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.0,
+     "avg_identifier_length": 3.6103896103896105,
+     "avg_line_length": 18.64864864864865,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.18518518518518517,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.239412621282554,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.17777777777777778,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14333333333333334,
+   "stylometry_score": 0.2177777777777778
+  },
+  "tree_sitter": {
+   "ai_probability": 0.17555555555555555,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 31,
+        "is_async": false,
+        "name": "lookup",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 27,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 36,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "self",
+         "keys"
+        ],
+        "returns_type": null,
+        "start": 33,
+        "unreachable": false
+       }
+      ],
+      "name": "Cache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 8,
+      "is_async": false,
+      "name": "fib",
+      "params": [
+       "n"
+      ],
+      "returns_type": null,
+      "start": 6,
+      "unreachable": false
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "pairs",
+      "params": [
+       "rows"
+      ],
+      "returns_type": null,
+      "start": 11,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 23,
+      "is_async": false,
+      "name": "norm",
+      "params": [
+       "x"
+      ],
+      "returns_type": null,
+      "start": 21,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "json",
+     "re"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.3333333333333333,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.0,
+     "avg_identifier_length": 3.6103896103896105,
+     "avg_line_length": 18.64864864864865,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.18518518518518517,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.239412621282554,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.17777777777777778,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.13333333333333333,
+   "stylometry_score": 0.2177777777777778
+  }
+ },
+ "parity/fixture_files/dup_a.py": {
+  "auto": {
+   "ai_probability": 0.22166666666666668,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "load_settings",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "only_in_a",
+      "params": [
+       "items"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "os"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.805555555555555,
+     "avg_line_length": 24.263157894736842,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07142857142857142,
+     "generic_name_ratio": 0.2222222222222222,
+     "identifier_entropy": 4.923352380525776,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.2,
+   "stylometry_score": 0.24333333333333335
+  },
+  "python": {
+   "ai_probability": 0.22166666666666668,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "load_settings",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "only_in_a",
+      "params": [
+       "items"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "os"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.805555555555555,
+     "avg_line_length": 24.263157894736842,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07142857142857142,
+     "generic_name_ratio": 0.2222222222222222,
+     "identifier_entropy": 4.923352380525776,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.2,
+   "stylometry_score": 0.24333333333333335
+  },
+  "tree_sitter": {
+   "ai_probability": 0.22166666666666668,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "load_settings",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 18,
+      "is_async": false,
+      "name": "only_in_a",
+      "params": [
+       "items"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "os"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.805555555555555,
+     "avg_line_length": 24.263157894736842,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07142857142857142,
+     "generic_name_ratio": 0.2222222222222222,
+     "identifier_entropy": 4.923352380525776,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.2,
+   "stylometry_score": 0.24333333333333335
+  }
+ },
+ "parity/fixture_files/dup_b.py": {
+  "auto": {
+   "ai_probability": 0.16382352941176473,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "read_config",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 17,
+      "is_async": false,
+      "name": "only_in_b",
+      "params": [
+       "argv"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "sys"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.4411764705882355,
+     "avg_line_length": 23.555555555555557,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07692307692307693,
+     "generic_name_ratio": 0.11764705882352941,
+     "identifier_entropy": 4.91852761437418,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.1,
+   "stylometry_score": 0.22764705882352942
+  },
+  "python": {
+   "ai_probability": 0.16382352941176473,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "read_config",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": null
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 17,
+      "is_async": false,
+      "name": "only_in_b",
+      "params": [
+       "argv"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "sys"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.4411764705882355,
+     "avg_line_length": 23.555555555555557,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07692307692307693,
+     "generic_name_ratio": 0.11764705882352941,
+     "identifier_entropy": 4.91852761437418,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.1,
+   "stylometry_score": 0.22764705882352942
+  },
+  "tree_sitter": {
+   "ai_probability": 0.16382352941176473,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 13,
+      "is_async": false,
+      "name": "read_config",
+      "params": [
+       "path"
+      ],
+      "returns_type": null,
+      "start": 4,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 17,
+      "is_async": false,
+      "name": "only_in_b",
+      "params": [
+       "argv"
+      ],
+      "returns_type": null,
+      "start": 16,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "sys"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 4.0,
+     "avg_identifier_length": 6.4411764705882355,
+     "avg_line_length": 23.555555555555557,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.07692307692307693,
+     "generic_name_ratio": 0.11764705882352941,
+     "identifier_entropy": 4.91852761437418,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.09999999999999999,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.1,
+   "stylometry_score": 0.22764705882352942
+  }
+ },
+ "parity/fixture_files/gen_pb2.py": {
+  "auto": {
+   "ai_probability": 0.22499999999999998,
+   "ast": {
+    "classes": [],
+    "functions": [],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 11.0,
+     "avg_identifier_length": 9.0,
+     "avg_line_length": 5.5,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 1.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 0.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.44999999999999996
+  },
+  "python": {
+   "ai_probability": 0.22499999999999998,
+   "ast": {
+    "classes": [],
+    "functions": [],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 11.0,
+     "avg_identifier_length": 9.0,
+     "avg_line_length": 5.5,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 1.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 0.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.44999999999999996
+  },
+  "tree_sitter": {
+   "ai_probability": 0.22499999999999998,
+   "ast": {
+    "classes": [],
+    "functions": [],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 11.0,
+     "avg_identifier_length": 9.0,
+     "avg_line_length": 5.5,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 1.0,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 0.0,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.44999999999999996
+  }
+ },
+ "parity/fixture_files/human.py": {
+  "auto": {
+   "ai_probability": 0.10833333333333335,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 18,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self",
+         "rate_per_second",
+         "burst_size"
+        ],
+        "returns_type": null,
+        "start": 13,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "Check if request should be allowed.",
+        "end": 38,
+        "is_async": false,
+        "name": "allow",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 20,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "Reset rate limit for specific key.",
+        "end": 45,
+        "is_async": false,
+        "name": "reset",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 40,
+        "unreachable": null
+       }
+      ],
+      "name": "RateLimiter"
+     }
+    ],
+    "functions": [],
+    "imports": [
+     "time",
+     "collections.defaultdict",
+     "threading.Lock"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0,
+     "complexity_to_docstring_ratio": 17.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 46.2,
+     "avg_identifier_length": 5.706896551724138,
+     "avg_line_length": 27.934782608695652,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.1891891891891892,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.441055103784807,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.016666666666666666,
+   "stylometry_score": 0.2
+  },
+  "python": {
+   "ai_probability": 0.10833333333333335,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 18,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self",
+         "rate_per_second",
+         "burst_size"
+        ],
+        "returns_type": null,
+        "start": 13,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "Check if request should be allowed.",
+        "end": 38,
+        "is_async": false,
+        "name": "allow",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 20,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": "Reset rate limit for specific key.",
+        "end": 45,
+        "is_async": false,
+        "name": "reset",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 40,
+        "unreachable": null
+       }
+      ],
+      "name": "RateLimiter"
+     }
+    ],
+    "functions": [],
+    "imports": [
+     "time",
+     "collections.defaultdict",
+     "threading.Lock"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0,
+     "complexity_to_docstring_ratio": 17.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 46.2,
+     "avg_identifier_length": 5.706896551724138,
+     "avg_line_length": 27.934782608695652,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.1891891891891892,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.441055103784807,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.016666666666666666,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.10000000000000002,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 18,
+        "is_async": false,
+        "name": "__init__",
+        "params": [
+         "self",
+         "rate_per_second",
+         "burst_size=None"
+        ],
+        "returns_type": null,
+        "start": 13,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": "Check if request should be allowed.",
+        "end": 38,
+        "is_async": false,
+        "name": "allow",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 20,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": "Reset rate limit for specific key.",
+        "end": 45,
+        "is_async": false,
+        "name": "reset",
+        "params": [
+         "self",
+         "key"
+        ],
+        "returns_type": null,
+        "start": 40,
+        "unreachable": false
+       }
+      ],
+      "name": "RateLimiter"
+     }
+    ],
+    "functions": [],
+    "imports": [
+     "time",
+     "defaultdict",
+     "Lock"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0,
+     "complexity_to_docstring_ratio": 17.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 46.2,
+     "avg_identifier_length": 5.706896551724138,
+     "avg_line_length": 27.934782608695652,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.1891891891891892,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.441055103784807,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  }
+ },
+ "parity/fixture_files/lib.rs": {
+  "auto": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  }
+ },
+ "parity/fixture_files/svc.go": {
+  "auto": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  }
+ },
+ "parity/fixture_files/validator.py": {
+  "auto": {
+   "ai_probability": 0.4165017106549365,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "Validate an email address.\n\nArgs:\n    email (str): The email address to validate.\n\nReturns:\n    bool: True if the email is valid, False otherwise.",
+      "end": 27,
+      "is_async": false,
+      "name": "validate_email",
+      "params": [
+       "email"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": null
+     },
+     {
+      "complexity": 5,
+      "docstring": "Validate the given data.\n\nArgs:\n    data (dict): The data to validate.\n\nReturns:\n    bool: True if the data is valid, False otherwise.",
+      "end": 53,
+      "is_async": false,
+      "name": "validate_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 30,
+      "unreachable": null
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 4.0,
+     "complexity_to_docstring_ratio": 37.733333333333334,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.5,
+     "unreachable_code_score": 1.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 63.63636363636363,
+     "avg_identifier_length": 5.185483870967742,
+     "avg_line_length": 22.5,
+     "boilerplate_comment_score": 0.36363636363636365,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.7045454545454546,
+     "generic_name_ratio": 0.08870967741935484,
+     "identifier_entropy": 4.694507248277027,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.3333333333333333,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.45,
+   "stylometry_score": 0.38300342130987297
+  },
+  "python": {
+   "ai_probability": 0.4165017106549365,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "Validate an email address.\n\nArgs:\n    email (str): The email address to validate.\n\nReturns:\n    bool: True if the email is valid, False otherwise.",
+      "end": 27,
+      "is_async": false,
+      "name": "validate_email",
+      "params": [
+       "email"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": null
+     },
+     {
+      "complexity": 5,
+      "docstring": "Validate the given data.\n\nArgs:\n    data (dict): The data to validate.\n\nReturns:\n    bool: True if the data is valid, False otherwise.",
+      "end": 53,
+      "is_async": false,
+      "name": "validate_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 30,
+      "unreachable": null
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 4.0,
+     "complexity_to_docstring_ratio": 37.733333333333334,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.5,
+     "unreachable_code_score": 1.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 63.63636363636363,
+     "avg_identifier_length": 5.185483870967742,
+     "avg_line_length": 22.5,
+     "boilerplate_comment_score": 0.36363636363636365,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.7045454545454546,
+     "generic_name_ratio": 0.08870967741935484,
+     "identifier_entropy": 4.694507248277027,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.3333333333333333,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.45,
+   "stylometry_score": 0.38300342130987297
+  },
+  "tree_sitter": {
+   "ai_probability": 0.3915017106549365,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "Validate an email address.\n\n    Args:\n        email (str): The email address to validate.\n\n    Returns:\n        bool: True if the email is valid, False otherwise.",
+      "end": 27,
+      "is_async": false,
+      "name": "validate_email",
+      "params": [
+       "email"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": false
+     },
+     {
+      "complexity": 5,
+      "docstring": "Validate the given data.\n\n    Args:\n        data (dict): The data to validate.\n\n    Returns:\n        bool: True if the data is valid, False otherwise.",
+      "end": 53,
+      "is_async": false,
+      "name": "validate_data",
+      "params": [
+       "data"
+      ],
+      "returns_type": null,
+      "start": 30,
+      "unreachable": false
+     }
+    ],
+    "imports": [],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 4.0,
+     "complexity_to_docstring_ratio": 42.0,
+     "generic_exception_ratio": 1.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.5,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 63.63636363636363,
+     "avg_identifier_length": 5.185483870967742,
+     "avg_line_length": 22.5,
+     "boilerplate_comment_score": 0.36363636363636365,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.7045454545454546,
+     "generic_name_ratio": 0.08870967741935484,
+     "identifier_entropy": 4.694507248277027,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.3333333333333333,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.4,
+   "stylometry_score": 0.38300342130987297
+  }
+ },
+ "parity/fixture_files/web.ts": {
+  "auto": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  },
+  "python": {
+   "ai_probability": 0.17901785714285717,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.15,
+   "stylometry_score": 0.2080357142857143
+  },
+  "tree_sitter": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  }
+ },
+ "parity/ts_corpus/app.js": {
+  "auto": {
+   "ai_probability": 0.2580357142857143,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 59,
+        "is_async": false,
+        "name": "constructor",
+        "params": [
+         "name"
+        ],
+        "returns_type": null,
+        "start": 56,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": "/** Say hi. */",
+        "end": 64,
+        "is_async": true,
+        "name": "hello",
+        "params": [],
+        "returns_type": null,
+        "start": 61,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 67,
+        "is_async": false,
+        "name": "make",
+        "params": [],
+        "returns_type": null,
+        "start": 65,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 70,
+        "is_async": false,
+        "name": "label",
+        "params": [],
+        "returns_type": null,
+        "start": 68,
+        "unreachable": false
+       }
+      ],
+      "name": "Greeter"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Parse the config blob.\n * Returns the parsed object or null.\n */",
+      "end": 17,
+      "is_async": false,
+      "name": "parseConfig",
+      "params": [
+       "text"
+      ],
+      "returns_type": null,
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 22,
+      "is_async": false,
+      "name": "plain",
+      "params": [
+       "a",
+       "b"
+      ],
+      "returns_type": null,
+      "start": 20,
+      "unreachable": false
+     },
+     {
+      "complexity": 5,
+      "docstring": "/** Handler. */",
+      "end": 39,
+      "is_async": false,
+      "name": "handler",
+      "params": [
+       "req",
+       "res"
+      ],
+      "returns_type": null,
+      "start": 25,
+      "unreachable": true
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 41,
+      "is_async": false,
+      "name": "compute",
+      "params": [
+       "x"
+      ],
+      "returns_type": null,
+      "start": 41,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 52,
+      "is_async": false,
+      "name": "named",
+      "params": [
+       "y",
+       "z"
+      ],
+      "returns_type": null,
+      "start": 42,
+      "unreachable": true
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 53,
+      "is_async": false,
+      "name": "single",
+      "params": [],
+      "returns_type": null,
+      "start": 53,
+      "unreachable": false
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 77,
+      "is_async": false,
+      "name": "gen",
+      "params": [
+       "n"
+      ],
+      "returns_type": null,
+      "start": 73,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 80,
+      "is_async": false,
+      "name": "helper",
+      "params": [],
+      "returns_type": null,
+      "start": 80,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "express",
+     "R",
+     "json"
+    ],
+    "language": "javascript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0833333333333335,
+     "complexity_to_docstring_ratio": 17.5,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.08333333333333333,
+     "unreachable_code_score": 0.16666666666666666,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.3333333333333333
+    },
+    "stylometry": {
+     "avg_comment_length": 30.5,
+     "avg_identifier_length": 4.125925925925926,
+     "avg_line_length": 16.788235294117648,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.09210526315789473,
+     "generic_name_ratio": 0.044444444444444446,
+     "identifier_entropy": 6.252219568033544,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.17738095238095242,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.2916666666666667,
+   "stylometry_score": 0.2244047619047619
+  },
+  "python": {
+   "ai_probability": 0.17833333333333332,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 30.5,
+     "avg_identifier_length": 4.125925925925926,
+     "avg_line_length": 16.788235294117648,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.09210526315789473,
+     "generic_name_ratio": 0.044444444444444446,
+     "identifier_entropy": 6.252219568033544,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.15,
+   "stylometry_score": 0.20666666666666667
+  },
+  "tree_sitter": {
+   "ai_probability": 0.2580357142857143,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 59,
+        "is_async": false,
+        "name": "constructor",
+        "params": [
+         "name"
+        ],
+        "returns_type": null,
+        "start": 56,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": "/** Say hi. */",
+        "end": 64,
+        "is_async": true,
+        "name": "hello",
+        "params": [],
+        "returns_type": null,
+        "start": 61,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 67,
+        "is_async": false,
+        "name": "make",
+        "params": [],
+        "returns_type": null,
+        "start": 65,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 70,
+        "is_async": false,
+        "name": "label",
+        "params": [],
+        "returns_type": null,
+        "start": 68,
+        "unreachable": false
+       }
+      ],
+      "name": "Greeter"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Parse the config blob.\n * Returns the parsed object or null.\n */",
+      "end": 17,
+      "is_async": false,
+      "name": "parseConfig",
+      "params": [
+       "text"
+      ],
+      "returns_type": null,
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 22,
+      "is_async": false,
+      "name": "plain",
+      "params": [
+       "a",
+       "b"
+      ],
+      "returns_type": null,
+      "start": 20,
+      "unreachable": false
+     },
+     {
+      "complexity": 5,
+      "docstring": "/** Handler. */",
+      "end": 39,
+      "is_async": false,
+      "name": "handler",
+      "params": [
+       "req",
+       "res"
+      ],
+      "returns_type": null,
+      "start": 25,
+      "unreachable": true
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 41,
+      "is_async": false,
+      "name": "compute",
+      "params": [
+       "x"
+      ],
+      "returns_type": null,
+      "start": 41,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 52,
+      "is_async": false,
+      "name": "named",
+      "params": [
+       "y",
+       "z"
+      ],
+      "returns_type": null,
+      "start": 42,
+      "unreachable": true
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 53,
+      "is_async": false,
+      "name": "single",
+      "params": [],
+      "returns_type": null,
+      "start": 53,
+      "unreachable": false
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 77,
+      "is_async": false,
+      "name": "gen",
+      "params": [
+       "n"
+      ],
+      "returns_type": null,
+      "start": 73,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 80,
+      "is_async": false,
+      "name": "helper",
+      "params": [],
+      "returns_type": null,
+      "start": 80,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "express",
+     "R",
+     "json"
+    ],
+    "language": "javascript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.0833333333333335,
+     "complexity_to_docstring_ratio": 17.5,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.08333333333333333,
+     "unreachable_code_score": 0.16666666666666666,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.3333333333333333
+    },
+    "stylometry": {
+     "avg_comment_length": 30.5,
+     "avg_identifier_length": 4.125925925925926,
+     "avg_line_length": 16.788235294117648,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.09210526315789473,
+     "generic_name_ratio": 0.044444444444444446,
+     "identifier_entropy": 6.252219568033544,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.17738095238095242,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.2916666666666667,
+   "stylometry_score": 0.2244047619047619
+  }
+ },
+ "parity/ts_corpus/engine.rs": {
+  "auto": {
+   "ai_probability": 0.17080052493438322,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 17,
+        "is_async": false,
+        "name": "stop",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "bool",
+        "start": 15,
+        "unreachable": false
+       }
+      ],
+      "name": "Run"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 26,
+        "is_async": false,
+        "name": "new",
+        "params": [],
+        "returns_type": "Self",
+        "start": 24,
+        "unreachable": false
+       },
+       {
+        "complexity": 7,
+        "docstring": null,
+        "end": 43,
+        "is_async": false,
+        "name": "score",
+        "params": [
+         "&self",
+         "k: &str"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 28,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 49,
+        "is_async": false,
+        "name": "dead",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "i32",
+        "start": 45,
+        "unreachable": true
+       }
+      ],
+      "name": "Engine"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 55,
+        "is_async": false,
+        "name": "fmt",
+        "params": [
+         "&self",
+         "f: &mut Formatter"
+        ],
+        "returns_type": "fmt::Result",
+        "start": 53,
+        "unreachable": false
+       }
+      ],
+      "name": "Engine"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 64,
+      "is_async": false,
+      "name": "helper",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "Result<i32, String>",
+      "start": 58,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "Display",
+     "Formatter",
+     "BTreeMap",
+     "Rd"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.16666666666666666,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 18.8,
+     "avg_identifier_length": 3.984251968503937,
+     "avg_line_length": 18.092307692307692,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08771929824561403,
+     "generic_name_ratio": 0.05511811023622047,
+     "identifier_entropy": 5.83882649788754,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.13333333333333333,
+   "stylometry_score": 0.20826771653543308
+  },
+  "python": {
+   "ai_probability": 0.10413385826771655,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 18.8,
+     "avg_identifier_length": 3.984251968503937,
+     "avg_line_length": 18.092307692307692,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08771929824561403,
+     "generic_name_ratio": 0.05511811023622047,
+     "identifier_entropy": 5.83882649788754,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.20826771653543308
+  },
+  "tree_sitter": {
+   "ai_probability": 0.17080052493438322,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 17,
+        "is_async": false,
+        "name": "stop",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "bool",
+        "start": 15,
+        "unreachable": false
+       }
+      ],
+      "name": "Run"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 26,
+        "is_async": false,
+        "name": "new",
+        "params": [],
+        "returns_type": "Self",
+        "start": 24,
+        "unreachable": false
+       },
+       {
+        "complexity": 7,
+        "docstring": null,
+        "end": 43,
+        "is_async": false,
+        "name": "score",
+        "params": [
+         "&self",
+         "k: &str"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 28,
+        "unreachable": false
+       },
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 49,
+        "is_async": false,
+        "name": "dead",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "i32",
+        "start": 45,
+        "unreachable": true
+       }
+      ],
+      "name": "Engine"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 55,
+        "is_async": false,
+        "name": "fmt",
+        "params": [
+         "&self",
+         "f: &mut Formatter"
+        ],
+        "returns_type": "fmt::Result",
+        "start": 53,
+        "unreachable": false
+       }
+      ],
+      "name": "Engine"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 64,
+      "is_async": false,
+      "name": "helper",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "Result<i32, String>",
+      "start": 58,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "Display",
+     "Formatter",
+     "BTreeMap",
+     "Rd"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.16666666666666666,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 18.8,
+     "avg_identifier_length": 3.984251968503937,
+     "avg_line_length": 18.092307692307692,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08771929824561403,
+     "generic_name_ratio": 0.05511811023622047,
+     "identifier_entropy": 5.83882649788754,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.13333333333333333,
+   "stylometry_score": 0.20826771653543308
+  }
+ },
+ "parity/ts_corpus/mixed.py": {
+  "auto": {
+   "ai_probability": 0.21590909090909094,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 40,
+        "is_async": false,
+        "name": "method",
+        "params": [
+         "self",
+         "a",
+         "b"
+        ],
+        "returns_type": null,
+        "start": 37,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 49,
+        "is_async": false,
+        "name": "static",
+        "params": [],
+        "returns_type": null,
+        "start": 43,
+        "unreachable": null
+       }
+      ],
+      "name": "Thing"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 54,
+        "is_async": false,
+        "name": "deep",
+        "params": [
+         "self"
+        ],
+        "returns_type": null,
+        "start": 52,
+        "unreachable": null
+       }
+      ],
+      "name": "Nested"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "Help.\n\nMore text here.",
+      "end": 21,
+      "is_async": false,
+      "name": "helper",
+      "params": [
+       "x",
+       "y"
+      ],
+      "returns_type": null,
+      "start": 9,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "os",
+     "sys",
+     "collections.OrderedDict",
+     "collections.defaultdict",
+     "sibling",
+     "pkg.thing",
+     "a.b.c"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.25,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.25,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.0,
+     "avg_identifier_length": 4.0227272727272725,
+     "avg_line_length": 16.56896551724138,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.13333333333333333,
+     "generic_name_ratio": 0.045454545454545456,
+     "identifier_entropy": 6.062530868212768,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.225,
+   "stylometry_score": 0.20681818181818185
+  },
+  "python": {
+   "ai_probability": 0.21590909090909094,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 40,
+        "is_async": false,
+        "name": "method",
+        "params": [
+         "self",
+         "a",
+         "b"
+        ],
+        "returns_type": null,
+        "start": 37,
+        "unreachable": null
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 49,
+        "is_async": false,
+        "name": "static",
+        "params": [],
+        "returns_type": null,
+        "start": 43,
+        "unreachable": null
+       }
+      ],
+      "name": "Thing"
+     },
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 54,
+        "is_async": false,
+        "name": "deep",
+        "params": [
+         "self"
+        ],
+        "returns_type": null,
+        "start": 52,
+        "unreachable": null
+       }
+      ],
+      "name": "Nested"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "Help.\n\nMore text here.",
+      "end": 21,
+      "is_async": false,
+      "name": "helper",
+      "params": [
+       "x",
+       "y"
+      ],
+      "returns_type": null,
+      "start": 9,
+      "unreachable": null
+     }
+    ],
+    "imports": [
+     "os",
+     "sys",
+     "collections.OrderedDict",
+     "collections.defaultdict",
+     "sibling",
+     "pkg.thing",
+     "a.b.c"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.25,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.25,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.0,
+     "avg_identifier_length": 4.0227272727272725,
+     "avg_line_length": 16.56896551724138,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.13333333333333333,
+     "generic_name_ratio": 0.045454545454545456,
+     "identifier_entropy": 6.062530868212768,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.225,
+   "stylometry_score": 0.20681818181818185
+  },
+  "tree_sitter": {
+   "ai_probability": 0.21590909090909094,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 40,
+        "is_async": false,
+        "name": "method",
+        "params": [
+         "self",
+         "a",
+         "b"
+        ],
+        "returns_type": null,
+        "start": 37,
+        "unreachable": false
+       },
+       {
+        "complexity": 2,
+        "docstring": null,
+        "end": 49,
+        "is_async": false,
+        "name": "static",
+        "params": [],
+        "returns_type": null,
+        "start": 43,
+        "unreachable": true
+       }
+      ],
+      "name": "Thing"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "Help.\n\n    More text here.",
+      "end": 21,
+      "is_async": false,
+      "name": "helper",
+      "params": [
+       "x",
+       "y=2",
+       "*args",
+       "**kw"
+      ],
+      "returns_type": null,
+      "start": 9,
+      "unreachable": true
+     },
+     {
+      "complexity": 2,
+      "docstring": "single quoted doc",
+      "end": 31,
+      "is_async": true,
+      "name": "fetch",
+      "params": [
+       "url: str"
+      ],
+      "returns_type": "bytes",
+      "start": 25,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "os",
+     "system",
+     "OD",
+     "defaultdict",
+     "sibling",
+     "thing",
+     "a.b.c"
+    ],
+    "language": "python"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.5,
+     "complexity_to_docstring_ratio": 6.85,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.25,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 1.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.0,
+     "avg_identifier_length": 4.0227272727272725,
+     "avg_line_length": 16.56896551724138,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.13333333333333333,
+     "generic_name_ratio": 0.045454545454545456,
+     "identifier_entropy": 6.062530868212768,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.225,
+   "stylometry_score": 0.20681818181818185
+  }
+ },
+ "parity/ts_corpus/store.go": {
+  "auto": {
+   "ai_probability": 0.17467391304347826,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "// Get fetches a value.",
+      "end": 31,
+      "is_async": false,
+      "name": "Get",
+      "params": [
+       "ctx context.Context",
+       "key string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 19,
+      "unreachable": false
+     },
+     {
+      "complexity": 4,
+      "docstring": "/* Block comment doc. */",
+      "end": 45,
+      "is_async": false,
+      "name": "normalize",
+      "params": [
+       "items []string"
+      ],
+      "returns_type": "[]string",
+      "start": 34,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 62,
+      "is_async": false,
+      "name": "dispatch",
+      "params": [
+       "v interface{}",
+       "ch chan int"
+      ],
+      "returns_type": "int",
+      "start": 47,
+      "unreachable": true
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 64,
+      "is_async": false,
+      "name": "unusedHelper",
+      "params": [],
+      "returns_type": null,
+      "start": 64,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "context",
+     "sql",
+     "log",
+     "strings",
+     "sync"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 6.833333333333334,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.333333333333332,
+     "avg_identifier_length": 4.115942028985507,
+     "avg_line_length": 15.03076923076923,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05172413793103448,
+     "generic_name_ratio": 0.028985507246376812,
+     "identifier_entropy": 5.949318573549667,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.19999999999999998,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.125,
+   "stylometry_score": 0.22434782608695653
+  },
+  "python": {
+   "ai_probability": 0.10217391304347827,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.333333333333332,
+     "avg_identifier_length": 4.115942028985507,
+     "avg_line_length": 15.03076923076923,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05172413793103448,
+     "generic_name_ratio": 0.028985507246376812,
+     "identifier_entropy": 5.949318573549667,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.20434782608695654
+  },
+  "tree_sitter": {
+   "ai_probability": 0.17467391304347826,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 3,
+      "docstring": "// Get fetches a value.",
+      "end": 31,
+      "is_async": false,
+      "name": "Get",
+      "params": [
+       "ctx context.Context",
+       "key string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 19,
+      "unreachable": false
+     },
+     {
+      "complexity": 4,
+      "docstring": "/* Block comment doc. */",
+      "end": 45,
+      "is_async": false,
+      "name": "normalize",
+      "params": [
+       "items []string"
+      ],
+      "returns_type": "[]string",
+      "start": 34,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 62,
+      "is_async": false,
+      "name": "dispatch",
+      "params": [
+       "v interface{}",
+       "ch chan int"
+      ],
+      "returns_type": "int",
+      "start": 47,
+      "unreachable": true
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 64,
+      "is_async": false,
+      "name": "unusedHelper",
+      "params": [],
+      "returns_type": null,
+      "start": 64,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "context",
+     "sql",
+     "log",
+     "strings",
+     "sync"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 6.833333333333334,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 24.333333333333332,
+     "avg_identifier_length": 4.115942028985507,
+     "avg_line_length": 15.03076923076923,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05172413793103448,
+     "generic_name_ratio": 0.028985507246376812,
+     "identifier_entropy": 5.949318573549667,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.19999999999999998,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.125,
+   "stylometry_score": 0.22434782608695653
+  }
+ },
+ "parity/ts_corpus/widget.tsx": {
+  "auto": {
+   "ai_probability": 0.1980572289156627,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": "/** Describe. */",
+        "end": 21,
+        "is_async": false,
+        "name": "describe",
+        "params": [],
+        "returns_type": "string",
+        "start": 19,
+        "unreachable": false
+       }
+      ],
+      "name": "Shape"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "/**\n * A counter widget.\n */",
+      "end": 14,
+      "is_async": false,
+      "name": "Counter",
+      "params": [
+       "{ start }"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "useThing",
+      "params": [
+       "x: T",
+       "flag?: boolean"
+      ],
+      "returns_type": "[T, boolean]",
+      "start": 24,
+      "unreachable": false
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "sum",
+      "params": [
+       "...xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 33,
+      "unreachable": true
+     }
+    ],
+    "imports": [
+     "React",
+     "useState",
+     "FC",
+     "Props",
+     "Default",
+     "NS"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.25,
+     "complexity_to_docstring_ratio": 7.5,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.25,
+     "unreachable_code_score": 0.25,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.5
+    },
+    "stylometry": {
+     "avg_comment_length": 22.333333333333332,
+     "avg_identifier_length": 4.373493975903615,
+     "avg_line_length": 17.617021276595743,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.125,
+     "generic_name_ratio": 0.024096385542168676,
+     "identifier_entropy": 5.965450850579456,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.3,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.16250000000000003,
+   "stylometry_score": 0.2336144578313253
+  },
+  "python": {
+   "ai_probability": 0.10180722891566266,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 22.333333333333332,
+     "avg_identifier_length": 4.373493975903615,
+     "avg_line_length": 17.617021276595743,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.125,
+     "generic_name_ratio": 0.024096385542168676,
+     "identifier_entropy": 5.965450850579456,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2036144578313253
+  },
+  "tree_sitter": {
+   "ai_probability": 0.1980572289156627,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 2,
+        "docstring": "/** Describe. */",
+        "end": 21,
+        "is_async": false,
+        "name": "describe",
+        "params": [],
+        "returns_type": "string",
+        "start": 19,
+        "unreachable": false
+       }
+      ],
+      "name": "Shape"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "/**\n * A counter widget.\n */",
+      "end": 14,
+      "is_async": false,
+      "name": "Counter",
+      "params": [
+       "{ start }"
+      ],
+      "returns_type": null,
+      "start": 8,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "useThing",
+      "params": [
+       "x: T",
+       "flag?: boolean"
+      ],
+      "returns_type": "[T, boolean]",
+      "start": 24,
+      "unreachable": false
+     },
+     {
+      "complexity": 2,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "sum",
+      "params": [
+       "...xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 33,
+      "unreachable": true
+     }
+    ],
+    "imports": [
+     "React",
+     "useState",
+     "FC",
+     "Props",
+     "Default",
+     "NS"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.25,
+     "complexity_to_docstring_ratio": 7.5,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.25,
+     "unreachable_code_score": 0.25,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.5
+    },
+    "stylometry": {
+     "avg_comment_length": 22.333333333333332,
+     "avg_identifier_length": 4.373493975903615,
+     "avg_line_length": 17.617021276595743,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.125,
+     "generic_name_ratio": 0.024096385542168676,
+     "identifier_entropy": 5.965450850579456,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.3,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.16250000000000003,
+   "stylometry_score": 0.2336144578313253
+  }
+ },
+ "tests/fixtures/tree_sitter/lib.rs": {
+  "auto": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.19583333333333333,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": null,
+        "end": 21,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "&self"
+        ],
+        "returns_type": "Option<i32>",
+        "start": 18,
+        "unreachable": true
+       }
+      ],
+      "name": "Store"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 5,
+      "docstring": "/// Classify a number.",
+      "end": 13,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "x: i32"
+      ],
+      "returns_type": "i32",
+      "start": 5,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "HashMap",
+     "Set",
+     "io"
+    ],
+    "language": "rust"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 3.0,
+     "complexity_to_docstring_ratio": 4.4,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.5,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.6666666666666666
+    },
+    "stylometry": {
+     "avg_comment_length": 22.0,
+     "avg_identifier_length": 3.888888888888889,
+     "avg_line_length": 14.478260869565217,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.05263157894736842,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.090920287142164,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.19166666666666668,
+   "stylometry_score": 0.2
+  }
+ },
+ "tests/fixtures/tree_sitter/server.go": {
+  "auto": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  },
+  "python": {
+   "ai_probability": 0.10000000000000002,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.0,
+   "stylometry_score": 0.2
+  },
+  "tree_sitter": {
+   "ai_probability": 0.1813888888888889,
+   "ast": {
+    "classes": [],
+    "functions": [
+     {
+      "complexity": 4,
+      "docstring": "// Greet returns a greeting.\n// It upper-cases the name.",
+      "end": 25,
+      "is_async": false,
+      "name": "Greet",
+      "params": [
+       "name string"
+      ],
+      "returns_type": "(string, error)",
+      "start": 17,
+      "unreachable": false
+     },
+     {
+      "complexity": 1,
+      "docstring": null,
+      "end": 30,
+      "is_async": false,
+      "name": "Stop",
+      "params": [],
+      "returns_type": "error",
+      "start": 27,
+      "unreachable": true
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 40,
+      "is_async": false,
+      "name": "route",
+      "params": [
+       "kind string"
+      ],
+      "returns_type": "int",
+      "start": 32,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "errors",
+     "fmt",
+     "str",
+     "os"
+    ],
+    "language": "go"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.6666666666666665,
+     "complexity_to_docstring_ratio": 14.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 0.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.3333333333333333,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.25
+    },
+    "stylometry": {
+     "avg_comment_length": 25.666666666666668,
+     "avg_identifier_length": 4.384615384615385,
+     "avg_line_length": 12.487804878048781,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.08571428571428572,
+     "generic_name_ratio": 0.0,
+     "identifier_entropy": 5.213833210569918,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.2111111111111111,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.14166666666666666,
+   "stylometry_score": 0.22111111111111112
+  }
+ },
+ "tests/fixtures/tree_sitter/service.ts": {
+  "auto": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  },
+  "python": {
+   "ai_probability": 0.17901785714285717,
+   "ast": null,
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 0.0,
+     "complexity_to_docstring_ratio": 0.0,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.0,
+     "unreachable_code_score": 0.0,
+     "unused_function_ratio": 0.0,
+     "unused_import_ratio": 0.0
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.0,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.15,
+   "stylometry_score": 0.2080357142857143
+  },
+  "tree_sitter": {
+   "ai_probability": 0.2584623015873016,
+   "ast": {
+    "classes": [
+     {
+      "methods": [
+       {
+        "complexity": 1,
+        "docstring": "/** Get a cached value. */",
+        "end": 45,
+        "is_async": false,
+        "name": "get",
+        "params": [
+         "key: string"
+        ],
+        "returns_type": "string | undefined",
+        "start": 43,
+        "unreachable": false
+       },
+       {
+        "complexity": 4,
+        "docstring": null,
+        "end": 54,
+        "is_async": true,
+        "name": "refresh",
+        "params": [
+         "id: string"
+        ],
+        "returns_type": "Promise<void>",
+        "start": 47,
+        "unreachable": false
+       }
+      ],
+      "name": "UserCache"
+     }
+    ],
+    "functions": [
+     {
+      "complexity": 2,
+      "docstring": "/**\n * Load a user record by id.\n * @param id user id\n */",
+      "end": 18,
+      "is_async": true,
+      "name": "loadUser",
+      "params": [
+       "id: string"
+      ],
+      "returns_type": "Promise<string>",
+      "start": 10,
+      "unreachable": false
+     },
+     {
+      "complexity": 3,
+      "docstring": null,
+      "end": 26,
+      "is_async": false,
+      "name": "pick",
+      "params": [
+       "xs: number[]"
+      ],
+      "returns_type": "number",
+      "start": 20,
+      "unreachable": true
+     },
+     {
+      "complexity": 4,
+      "docstring": null,
+      "end": 37,
+      "is_async": false,
+      "name": "classify",
+      "params": [
+       "n: number"
+      ],
+      "returns_type": "string",
+      "start": 28,
+      "unreachable": false
+     }
+    ],
+    "imports": [
+     "readFile",
+     "path",
+     "axios",
+     "httpGet",
+     "unusedThing"
+    ],
+    "language": "typescript"
+   },
+   "ast_error": null,
+   "features": {
+    "structural": {
+     "avg_cyclomatic_complexity": 2.8,
+     "complexity_to_docstring_ratio": 27.25,
+     "generic_exception_ratio": 0.0,
+     "missing_cleanup_score": 0.0,
+     "over_explained_simple_functions": 0.0,
+     "print_error_pattern_score": 1.0,
+     "rare_api_combination_score": 0.0,
+     "try_except_ratio": 0.2,
+     "unreachable_code_score": 0.2,
+     "unused_function_ratio": 1.0,
+     "unused_import_ratio": 0.2
+    },
+    "stylometry": {
+     "avg_comment_length": 41.5,
+     "avg_identifier_length": 4.357142857142857,
+     "avg_line_length": 20.089285714285715,
+     "boilerplate_comment_score": 0.0,
+     "code_duplication_score": 0.0,
+     "comment_to_code_ratio": 0.10204081632653061,
+     "generic_name_ratio": 0.05357142857142857,
+     "identifier_entropy": 5.8953802052371564,
+     "indentation_consistency": 1.0,
+     "intra_file_similarity": 0.28888888888888886,
+     "trailing_whitespace_ratio": 0.0,
+     "tutorial_comment_score": 0.0
+    }
+   },
+   "structural_score": 0.28,
+   "stylometry_score": 0.23692460317460318
+  }
+ }
+}
