@@ -151,8 +151,12 @@ fn analyze_repo(path: PathBuf, remote: Option<String>) -> RepoInfo {
     if !path.join(".git").exists() {
         return non_git(path);
     }
+    // log.showRoot=false: the original only listed files `if commit.parents:`
+    // (parity/corpus/real/ingest/git_loader.py:164), so the root commit has none.
     let out = git(&path)
         .args([
+            "-c",
+            "log.showRoot=false",
             "log",
             "-n",
             "500",
